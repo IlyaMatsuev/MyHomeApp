@@ -110,7 +110,10 @@ MVVM with SwiftUI, one composition root:
 - **Error channels.** Initial load failure → `state = .failed(message)`, rendered inline
   (`ContentUnavailableView`) and nowhere else. Refresh or in-place action failure → `toastStore.error(...)`,
   state untouched (and the optimistic write rolled back). Form save inside a sheet → an inline
-  `errorMessage` on the editor view model. Messages come from the domain's `FooError.text(for:)`.
+  `errorMessage` on the editor view model. Messages come from the domain's `FooError.text(for:)`, which
+  delegates in one call to `HubError.text(for:notFound:conflict:)` (`Core/Hub/Models/HubError.swift`) and
+  supplies only its own not-found / conflict wording — never a copy of the `HubAPIError` switch. Anything
+  that isn't a `HubAPIError` maps to `HubError.generic`.
 - **Models** are `struct`s. Use `Codable`/`Identifiable`/`Equatable`/`Hashable` as needed.
 - **Editors use a draft model.** When a screen edits a wire model that is immutable, enum-shaped, or keyed by
   something that isn't a stable list identity, add a `FooDraft` next to the screen: flat, `var`-based, rows
