@@ -42,7 +42,7 @@ struct DevicesViewModelTests {
     }
 
     @Test
-    func loadWhenServiceFailsSetsFailedStateWithMessage() async {
+    func loadWhenServiceFailsWithANonHubErrorShowsTheGenericMessage() async {
         struct SampleError: LocalizedError {
             var errorDescription: String? { "Boom" }
         }
@@ -50,7 +50,7 @@ struct DevicesViewModelTests {
 
         await viewModel.load()
 
-        #expect(viewModel.state == .failed("Boom"))
+        #expect(viewModel.state == .failed(HubError.generic))
         #expect(viewModel.roomGroups.isEmpty)
     }
 
