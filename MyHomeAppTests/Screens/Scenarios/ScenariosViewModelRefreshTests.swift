@@ -55,6 +55,6 @@ struct ScenariosViewModelRefreshTests {
         await viewModel.load()
 
         #expect(viewModel.scenarios.isEmpty)
-        #expect(viewModel.state == .failed(HubError.generic))
+        #expect(viewModel.state == .failed(ScenarioError.generic))
     }
 }

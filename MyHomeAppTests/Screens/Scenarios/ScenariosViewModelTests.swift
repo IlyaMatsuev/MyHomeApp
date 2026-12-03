@@ -60,7 +60,7 @@ struct ScenariosViewModelTests {
 
         await viewModel.load()
 
-        #expect(viewModel.state == .failed(HubError.generic))
+        #expect(viewModel.state == .failed(ScenarioError.generic))
         #expect(viewModel.scenarios.isEmpty)
         #expect(toastStore.current == nil)
     }

@@ -231,7 +231,7 @@ struct ScenarioEditorViewModelTests {
 
         await viewModel.save()
 
-        #expect(viewModel.errorMessage == HubError.generic)
+        #expect(viewModel.errorMessage == ScenarioError.generic)
     }
 
     // MARK: - trigger source editing

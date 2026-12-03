@@ -50,7 +50,7 @@ struct DevicesViewModelTests {
 
         await viewModel.load()
 
-        #expect(viewModel.state == .failed(HubError.generic))
+        #expect(viewModel.state == .failed(DeviceError.generic))
         #expect(viewModel.roomGroups.isEmpty)
     }
 
