@@ -112,7 +112,7 @@ MVVM with SwiftUI, one composition root:
   state untouched (and the optimistic write rolled back). Form save inside a sheet → an inline
   `errorMessage` on the editor view model. Messages come from the domain's `FooError.text(for:)`: `FooError`
   is a caseless enum conforming to `HubEntityError` (`Core/Hub/Models/HubEntityError.swift`) that declares
-  only its own `notFound` / `conflict` wording and inherits `text(for:)` — never a copy of the `HubAPIError`
+  only its own properties unique to that model (like `notFound` / `conflict`) and inherits `text(for:)` — never a copy of the `HubAPIError`
   switch. Anything that isn't a `HubAPIError` maps to `FooError.generic`.
 - **Models** are `struct`s. Use `Codable`/`Identifiable`/`Equatable`/`Hashable` as needed.
 - **Editors use a draft model.** When a screen edits a wire model that is immutable, enum-shaped, or keyed by
