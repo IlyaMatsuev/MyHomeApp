@@ -10,8 +10,6 @@ extension HubEntityError {
     static var generic: String { "Oops... Something went wrong" }
 
     static func text(for error: any Error) -> String {
-        // Services throw untyped errors, but HubAPIClient wraps every network and hub failure, so anything else is
-        // a client bug or a preview mock whose description was never written for users.
         text(for: (error as? HubAPIError) ?? .unexpected)
     }
 
