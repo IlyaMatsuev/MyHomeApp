@@ -6,8 +6,11 @@ protocol HubEntityError {
 }
 
 extension HubEntityError {
-    // Protocol extensions can't hold stored properties, so this read-only computed property is the constant.
+    // Protocol extensions can't hold constant
     static var generic: String { "Oops... Something went wrong" }
+    static var noInternetConnection: String { "No Internet connection" }
+    static var sessionExpired: String { "Your session has expired, please log in again" }
+    static var tooManyRequests: String { "Too many requests. Try again in a moment" }
 
     static func text(for error: any Error) -> String {
         text(for: (error as? HubAPIError) ?? .unexpected)
@@ -16,10 +19,10 @@ extension HubEntityError {
     static func text(for error: HubAPIError) -> String {
         switch error {
         case .transport, .noServerSelected:
-            return "No Internet connection"
+            return noInternetConnection
 
         case .unauthorized, .forbidden:
-            return "Your session has expired, please log in again"
+            return sessionExpired
 
         case .notFound:
             return notFound
@@ -31,7 +34,7 @@ extension HubEntityError {
             return conflict
 
         case .tooManyRequests:
-            return "Too many requests. Try again in a moment"
+            return tooManyRequests
 
         case .decoding, .unexpected:
             return generic
