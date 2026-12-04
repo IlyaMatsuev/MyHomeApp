@@ -100,14 +100,11 @@ struct DevicesViewModelTests {
 
     @Test
     func loadWhenServiceFailsSetsFailedState() async {
-        struct SampleError: LocalizedError {
-            var errorDescription: String? { "Boom" }
-        }
-        service.fetchDevicesResult = .failure(SampleError())
+        service.fetchDevicesResult = .failure(HubAPIError.transport)
 
         await viewModel.load()
 
-        #expect(viewModel.state == .failed("Boom"))
+        #expect(viewModel.state == .failed(DeviceError.text(for: HubAPIError.transport)))
     }
 }
 ```
