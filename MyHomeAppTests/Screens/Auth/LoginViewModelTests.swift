@@ -133,8 +133,30 @@ struct LoginViewModelTests {
 
         await viewModel.submit()
 
-        #expect(viewModel.errorMessage == AuthError.invalidLoginCredentials.errorDescription)
+        #expect(viewModel.errorMessage == "Invalid email or password")
         #expect(store.state == .unauthenticated)
         #expect(!viewModel.loading)
+    }
+
+    @Test
+    func submitWhenHubIsUnreachableShowsNoInternetConnection() async {
+        service.loginResult = .failure(HubAPIError.transport)
+        viewModel.email = "user@example.com"
+        viewModel.password = "password"
+
+        await viewModel.submit()
+
+        #expect(viewModel.errorMessage == "No Internet connection")
+    }
+
+    @Test
+    func submitWhenRateLimitedShowsTooManyRequests() async {
+        service.loginResult = .failure(HubAPIError.tooManyRequests)
+        viewModel.email = "user@example.com"
+        viewModel.password = "password"
+
+        await viewModel.submit()
+
+        #expect(viewModel.errorMessage == "Too many requests. Try again in a moment")
     }
 }

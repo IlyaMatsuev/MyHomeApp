@@ -78,7 +78,19 @@ struct CreateAccountViewModelTests {
         let succeeded = await viewModel.register()
 
         #expect(!succeeded)
-        #expect(viewModel.errorMessage == AuthError.emailAlreadyTaken.errorDescription)
+        #expect(viewModel.errorMessage == "An account for this email already exists")
+    }
+
+    @Test
+    func registerWhenHubIsUnreachableShowsNoInternetConnection() async {
+        viewModel.password = "secret"
+        viewModel.confirmPassword = "secret"
+        service.registerResult = .failure(HubAPIError.transport)
+
+        let succeeded = await viewModel.register()
+
+        #expect(!succeeded)
+        #expect(viewModel.errorMessage == "No Internet connection")
     }
 
     @Test

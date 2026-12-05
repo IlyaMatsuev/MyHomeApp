@@ -55,7 +55,7 @@ final class RegisterViewModel {
             try await sessionStore.register(email: email, password: password)
             return true
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = AuthError.text(for: error)
             return false
         }
     }
