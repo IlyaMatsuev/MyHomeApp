@@ -39,8 +39,6 @@ struct HubAuthService: AuthService {
             )
         } catch HubAPIError.unauthorized, HubAPIError.validation {
             throw AuthError.invalidLoginCredentials
-        } catch {
-            throw AuthError.unexpected
         }
     }
 
@@ -56,8 +54,6 @@ struct HubAuthService: AuthService {
             )
         } catch HubAPIError.unauthorized, HubAPIError.validation {
             throw AuthError.sessionExpired
-        } catch {
-            throw AuthError.unexpected
         }
     }
 
@@ -70,8 +66,6 @@ struct HubAuthService: AuthService {
             throw AuthError.emailAlreadyTaken
         } catch HubAPIError.validation(_, let message) {
             throw AuthError.validation(message)
-        } catch {
-            throw AuthError.unexpected
         }
     }
 }
