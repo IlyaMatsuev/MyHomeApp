@@ -44,7 +44,7 @@ final class LoginViewModel {
         do {
             try await sessionStore.login(email: email, password: password)
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = AuthError.text(for: error)
         }
         loading = false
     }
