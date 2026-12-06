@@ -115,8 +115,7 @@ MVVM with SwiftUI, one composition root:
   only its own properties unique to that model (like `notFound` / `conflict`) and inherits `text(for:)` — never a copy of the `HubAPIError`
   switch. Anything that isn't a `HubAPIError` maps to `FooError.generic`. A domain whose service throws cases
   of its own (`AuthError`) keeps them on that enum: its `text(for:)` renders those cases and hands every other
-  error to a private nested `HubEntityError` conformer. Its service maps only the hub responses that mean
-  something specific to it and rethrows every other `HubAPIError` unchanged.
+  error to a private nested `HubEntityError` conformer.
 - **Models** are `struct`s. Use `Codable`/`Identifiable`/`Equatable`/`Hashable` as needed.
 - **Editors use a draft model.** When a screen edits a wire model that is immutable, enum-shaped, or keyed by
   something that isn't a stable list identity, add a `FooDraft` next to the screen: flat, `var`-based, rows
