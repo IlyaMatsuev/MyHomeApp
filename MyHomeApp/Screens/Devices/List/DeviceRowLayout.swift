@@ -7,14 +7,23 @@ import AnyCodable
 /// reach for constantly. The names match the hub's device configs (`configs/devices/*.yaml`).
 enum DeviceRowLayout {
     static let controlNames: Set<String> = ["on", "brightness"]
-    static let commandNames: Set<String> = ["text"]
+    static let commandNames: Set<String> = ["text", "unlock"]
+
+    // shortcut: hard-coded per device type; replace with the hub config's per-item `hidePreview` flag once it exists.
+    private static let hiddenControlNames: [DeviceType: Set<String>] = [.lock: ["on"]]
 
     static func controlItems(of device: Device) -> [DeviceConfigItem] {
-        device.controlItems.filter { controlNames.contains($0.name) && $0.isEditable }
+        let hidden = hiddenControlNames[device.type, default: []]
+        return device.controlItems.filter { controlNames.contains($0.name) && !hidden.contains($0.name) && $0.isEditable }
     }
 
     static func commandItems(of device: Device) -> [DeviceConfigItem] {
         device.commandItems.filter { commandNames.contains($0.name) && $0.isEditable }
+    }
+
+    /// The ESP32 lock drops `unlock` while its `on` control is false, so the row disables the button.
+    static func isSwitchedOff(_ device: Device) -> Bool {
+        DeviceConfigValue.bool(device.controls?["on"]) == false
     }
 
     /// A single read-only line summarising every measurement the device reports.
