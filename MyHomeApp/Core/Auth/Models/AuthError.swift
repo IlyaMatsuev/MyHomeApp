@@ -4,9 +4,8 @@ enum AuthError: Error, Equatable {
     case emailAlreadyTaken
     case validation(String)
 
-    // Not AuthError itself: its sessionExpired case would clash with the shared sessionExpired wording.
     private enum AccountError: HubEntityError {
-        // A 404 from an auth endpoint is a misrouted request, not a missing account.
+        // A 404 from an auth endpoint is not expected
         static var notFound: String { generic }
         static let conflict = "An account for this email already exists"
     }
