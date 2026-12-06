@@ -129,6 +129,30 @@ struct MockDeviceService: DeviceService {
                 measurementsUpdatedAt: now,
                 createdAt: now,
                 updatedAt: now,
+            ),
+            Device(
+                externalId: "11111111-1111-1111-6666-111111111111",
+                name: "Ground door lock",
+                type: .lock,
+                brand: .esp32,
+                room: .general,
+                transportProtocol: .mqtt,
+                ip: nil,
+                updateInterval: nil,
+                tuyaDeviceId: nil,
+                tuyaDeviceLocalKey: nil,
+                zigbeeFriendlyName: nil,
+                zigbeeIeeeAddress: nil,
+                controls: [
+                    "on": true,
+                    "unlockTimeout": 5000
+                ],
+                measurements: ["unlocked": false],
+                config: MockDeviceConfigs.esp32Lock,
+                controlsUpdatedAt: now,
+                measurementsUpdatedAt: now,
+                createdAt: now,
+                updatedAt: now,
             )
         ]
     }
