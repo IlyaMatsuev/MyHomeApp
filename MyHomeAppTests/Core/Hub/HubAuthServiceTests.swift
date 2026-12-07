@@ -57,29 +57,22 @@ struct HubAuthServiceTests {
         ))
     }
 
-    @Test
-    func loginMapsUnauthorizedToInvalidLoginCredentials() async {
-        client.response = .error(HubAPIError.unauthorized)
+    @Test(arguments: [HubAPIError.unauthorized, .validation("password", "Password is required")])
+    func loginMapsRejectedCredentialsToInvalidLoginCredentials(error: HubAPIError) async {
+        client.response = .error(error)
 
         await #expect(throws: AuthError.invalidLoginCredentials) {
             _ = try await service.login(email: "wrong@example.com", password: "nope")
         }
     }
 
-    @Test
-    func loginMapsOtherHubErrorsToUnexpected() async {
-        client.response = .error(HubAPIError.transport)
+    @Test(arguments: [
+        HubAPIError.transport, .noServerSelected, .forbidden, .notFound, .conflict, .tooManyRequests, .decoding("bad"), .unexpected
+    ])
+    func loginRethrowsOtherHubErrorsUnchanged(error: HubAPIError) async {
+        client.response = .error(error)
 
-        await #expect(throws: AuthError.unexpected) {
-            _ = try await service.login(email: "user@example.com", password: "password")
-        }
-    }
-
-    @Test
-    func loginMapsDecodingErrorToUnexpected() async {
-        client.response = .data(Data("not-json".utf8))
-
-        await #expect(throws: AuthError.unexpected) {
+        await #expect(throws: error) {
             _ = try await service.login(email: "user@example.com", password: "password")
         }
     }
@@ -130,29 +123,22 @@ struct HubAuthServiceTests {
         ))
     }
 
-    @Test
-    func loginRefreshMapsUnauthorizedToSessionExpired() async {
-        client.response = .error(HubAPIError.unauthorized)
+    @Test(arguments: [HubAPIError.unauthorized, .validation("refreshToken", "Refresh token is required")])
+    func loginRefreshMapsRejectedTokenToSessionExpired(error: HubAPIError) async {
+        client.response = .error(error)
 
         await #expect(throws: AuthError.sessionExpired) {
             _ = try await service.loginRefresh(refreshToken: "old")
         }
     }
 
-    @Test
-    func loginRefreshMapsOtherHubErrorsToUnexpected() async {
-        client.response = .error(HubAPIError.transport)
+    @Test(arguments: [
+        HubAPIError.transport, .noServerSelected, .forbidden, .notFound, .conflict, .tooManyRequests, .decoding("bad"), .unexpected
+    ])
+    func loginRefreshRethrowsOtherHubErrorsUnchanged(error: HubAPIError) async {
+        client.response = .error(error)
 
-        await #expect(throws: AuthError.unexpected) {
-            _ = try await service.loginRefresh(refreshToken: "old")
-        }
-    }
-
-    @Test
-    func loginRefreshMapsDecodingErrorToUnexpected() async {
-        client.response = .data(Data("not-json".utf8))
-
-        await #expect(throws: AuthError.unexpected) {
+        await #expect(throws: error) {
             _ = try await service.loginRefresh(refreshToken: "old")
         }
     }
@@ -203,11 +189,13 @@ struct HubAuthServiceTests {
         }
     }
 
-    @Test
-    func registerMapsOtherHubErrorsToUnexpected() async {
-        client.response = .error(HubAPIError.transport)
+    @Test(arguments: [
+        HubAPIError.transport, .noServerSelected, .unauthorized, .forbidden, .notFound, .tooManyRequests, .decoding("bad"), .unexpected
+    ])
+    func registerRethrowsOtherHubErrorsUnchanged(error: HubAPIError) async {
+        client.response = .error(error)
 
-        await #expect(throws: AuthError.unexpected) {
+        await #expect(throws: error) {
             try await service.register(email: "new@home.dev", password: "secret")
         }
     }

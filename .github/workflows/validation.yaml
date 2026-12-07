@@ -78,15 +78,44 @@ jobs:
           path: SourcePackages
           key: spm-${{ runner.os }}-${{ hashFiles('**/Package.resolved') }}
 
+      # The runtimes and devices preinstalled on the image change between runner updates, and some runners come up
+      # with none, so a hardcoded destination breaks. Any iOS 26 runtime runs the app (deployment target 26.0)
+      - name: Create simulator
+        id: simulator
+        run: |
+          set -euo pipefail
+          newest_ios26_runtime() {
+            xcrun simctl list runtimes available --json | jq -c '
+              [.runtimes[] | select(.platform == "iOS" and (.version | startswith("26.")))]
+              | sort_by(.version | split(".") | map(tonumber)) | last // empty'
+          }
+          runtime=$(newest_ios26_runtime)
+          if [ -z "$runtime" ]; then
+            echo "::warning::No iOS 26 simulator runtime on this runner, downloading the one for the selected Xcode"
+            xcodebuild -downloadPlatform iOS
+            runtime=$(newest_ios26_runtime)
+          fi
+          if [ -z "$runtime" ]; then
+            echo "::error::No iOS 26 simulator runtime available"
+            xcrun simctl list runtimes
+            exit 1
+          fi
+          runtime_id=$(jq -r '.identifier' <<< "$runtime")
+          device_type=$(jq -r '[.supportedDeviceTypes[] | select(.productFamily == "iPhone")] | last | .identifier' <<< "$runtime")
+          udid=$(xcrun simctl create "CI iPhone" "$device_type" "$runtime_id")
+          echo "Created $device_type on $runtime_id: $udid"
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+
       # Code signing stays on (ad hoc on the simulator): the Keychain needs the entitlements it adds.
-      # iPhone 17 because the runner image has no iPhone 13 mini.
       - name: Run unit tests
+        env:
+          SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
         run: |
           set -euo pipefail
           xcodebuild test \
             -scheme MyHomeApp \
             -testPlan UnitTests \
-            -destination 'platform=iOS Simulator,name=iPhone 17,OS=26.5' \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
             -clonedSourcePackagesDirPath SourcePackages \
             -onlyUsePackageVersionsFromResolvedFile \
             -skipPackagePluginValidation \

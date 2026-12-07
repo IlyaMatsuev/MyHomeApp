@@ -158,12 +158,12 @@ struct SessionStoreTests {
         #expect(tokenPersistence.clearCallCount == 1)
     }
 
-    @Test
-    func refreshOnUnexpectedErrorReturnsFalseAndPreservesSession() async {
+    @Test(arguments: [HubAPIError.transport, .tooManyRequests, .unexpected])
+    func refreshOnHubErrorReturnsFalseAndPreservesSession(error: HubAPIError) async {
         let original = AuthToken.fixture(accessToken: "old", refreshToken: "refresh")
         tokenPersistence.loadResult = .success(original)
         await store.load()
-        service.refreshResult = .failure(AuthError.unexpected)
+        service.refreshResult = .failure(error)
 
         let succeeded = await store.refreshToken()
 
