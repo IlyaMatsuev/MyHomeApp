@@ -4,6 +4,10 @@ import Testing
 
 @MainActor
 struct RegistrationStatusViewModelTests {
+    private struct SampleError: LocalizedError {
+        var errorDescription: String? { "Boom" }
+    }
+
     private let service: StubRegistrationService
     private let store: RegistrationStore
     private let viewModel: RegistrationStatusViewModel
@@ -54,7 +58,26 @@ struct RegistrationStatusViewModelTests {
 
         await viewModel.refresh()
 
-        #expect(viewModel.errorMessage == RegistrationError.unexpected.errorDescription)
+        #expect(viewModel.errorMessage == "Oops... Something went wrong")
+    }
+
+    @Test
+    func refreshWhenDecodingFailsShowsTheGenericMessageInsteadOfTheUnderlyingError() async {
+        let request = RegistrationRequest.fixture(externalId: "r-1", email: "a@b.dev", status: .pending)
+        await seedPendingRequest(request)
+        service.refreshRequestResult = .failure(RegistrationError.decoding(SampleError()))
+
+        await viewModel.refresh()
+
+        #expect(viewModel.errorMessage == "Oops... Something went wrong")
+    }
+
+    @Test
+    func refreshWithoutPendingRequestSaysTheRequestNoLongerExists() async {
+        await viewModel.refresh()
+
+        #expect(service.refreshRequestCallCount == 0)
+        #expect(viewModel.errorMessage == "This access request no longer exists")
     }
 
     // MARK: - cancel()

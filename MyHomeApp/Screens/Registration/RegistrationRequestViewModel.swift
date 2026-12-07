@@ -1,9 +1,12 @@
 import Foundation
 import Observation
+import os
 
 @Observable
 @MainActor
 final class RegistrationRequestViewModel {
+    private static let logger = Logger(subsystem: "MyHomeApp", category: "RegistrationRequestViewModel")
+
     private let registrationStore: RegistrationStore
 
     private(set) var loading = false
@@ -49,7 +52,8 @@ final class RegistrationRequestViewModel {
             )
             return true
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = RegistrationError.text(for: error)
+            Self.logger.error("Failed to request access: \(String(describing: error))")
             return false
         }
     }
