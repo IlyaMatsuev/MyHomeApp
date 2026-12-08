@@ -42,7 +42,7 @@ final class RegistrationStore {
                 state = .absent
             }
         } catch {
-            Self.logger.error("Failed to load a registration request: \(error.localizedDescription)")
+            Self.logger.error("Failed to load a registration request: \(String(describing: error))")
             state = .absent
         }
     }

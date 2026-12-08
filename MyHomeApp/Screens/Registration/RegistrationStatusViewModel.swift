@@ -1,9 +1,12 @@
 import Foundation
 import Observation
+import os
 
 @Observable
 @MainActor
 final class RegistrationStatusViewModel {
+    private static let logger = Logger(subsystem: "MyHomeApp", category: "RegistrationStatusViewModel")
+
     private let registrationStore: RegistrationStore
 
     private(set) var refreshing = false
@@ -26,7 +29,8 @@ final class RegistrationStatusViewModel {
         do {
             try await registrationStore.refreshStatus()
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = RegistrationError.text(for: error)
+            Self.logger.error("Failed to refresh the access request: \(String(describing: error))")
         }
         refreshing = false
     }

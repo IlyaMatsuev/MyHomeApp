@@ -1,6 +1,4 @@
-import Foundation
-
-enum RegistrationError: LocalizedError, Equatable {
+enum RegistrationError: Error, Equatable {
     case alreadyRequested
     case requestNotFound
     case blocked
@@ -8,14 +6,25 @@ enum RegistrationError: LocalizedError, Equatable {
     case decoding(Error)
     case unexpected
 
-    var errorDescription: String? {
-        switch self {
-        case .alreadyRequested: "An access request for this email already exists"
-        case .requestNotFound: "This access request no longer exists"
-        case .blocked: "This email has been blocked from making requests"
-        case .encoding(let error): "Failed to encode: \(error.localizedDescription)"
-        case .decoding(let error): "Failed to decode: \(error.localizedDescription)"
-        case .unexpected: "Something went wrong. Please try again later"
+    private enum RequestError: HubEntityError {
+        static let notFound = "This access request no longer exists"
+        static let conflict = "An access request for this email already exists"
+    }
+
+    static func text(for error: any Error) -> String {
+        guard let registrationError = error as? Self else {
+            // Registration happens before login, so a 401/403 there can't mean the session expired.
+            switch error as? HubAPIError {
+            case .unauthorized, .forbidden: return RequestError.generic
+            default: return RequestError.text(for: error)
+            }
+        }
+
+        switch registrationError {
+        case .alreadyRequested: return RequestError.conflict
+        case .requestNotFound: return RequestError.notFound
+        case .blocked: return "This email has been blocked from making requests"
+        case .encoding, .decoding, .unexpected: return RequestError.generic
         }
     }
 

@@ -4,6 +4,10 @@ import Testing
 
 @MainActor
 struct RegistrationRequestViewModelTests {
+    private struct SampleError: LocalizedError {
+        var errorDescription: String? { "Boom" }
+    }
+
     private let service: StubRegistrationService
     private let store: RegistrationStore
     private let viewModel: RegistrationRequestViewModel
@@ -85,8 +89,19 @@ struct RegistrationRequestViewModelTests {
         let succeeded = await viewModel.submit()
 
         #expect(!succeeded)
-        #expect(viewModel.errorMessage == RegistrationError.alreadyRequested.errorDescription)
+        #expect(viewModel.errorMessage == "An access request for this email already exists")
         #expect(!store.hasPendingRequest)
+    }
+
+    @Test
+    func submitWhenEncodingFailsShowsTheGenericMessageInsteadOfTheUnderlyingError() async {
+        viewModel.email = "new@home.dev"
+        service.requestAccessResult = .failure(RegistrationError.encoding(SampleError()))
+
+        let succeeded = await viewModel.submit()
+
+        #expect(!succeeded)
+        #expect(viewModel.errorMessage == "Oops... Something went wrong")
     }
 
     @Test
