@@ -11,7 +11,7 @@ struct RegisterView: View {
             Color("BackgroundPrimary").ignoresSafeArea()
 
             if let viewModel {
-                RegisterForm(viewModel: viewModel, onRegistered: onRegistered)
+                RegisterScreen(viewModel: viewModel, onRegistered: onRegistered)
             }
         }
         .navigationTitle("Create Account")

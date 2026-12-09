@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct ServerSetupForm: View {
+struct ServerSetupScreen: View {
     @Environment(\.dismiss) private var dismiss
     @Bindable var viewModel: ServerSetupViewModel
 

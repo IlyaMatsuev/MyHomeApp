@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct RegistrationRequestForm: View {
+struct RegistrationRequestScreen: View {
     @Bindable var viewModel: RegistrationRequestViewModel
     var onSubmitted: () -> Void
     var onAlreadyApproved: () -> Void

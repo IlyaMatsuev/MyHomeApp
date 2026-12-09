@@ -14,7 +14,7 @@ struct RegistrationRequestView: View {
             Color("BackgroundPrimary").ignoresSafeArea()
 
             if let viewModel {
-                RegistrationRequestForm(
+                RegistrationRequestScreen(
                     viewModel: viewModel,
                     onSubmitted: onSubmitted,
                     onAlreadyApproved: onAlreadyApproved

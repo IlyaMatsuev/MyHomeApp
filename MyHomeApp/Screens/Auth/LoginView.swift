@@ -17,7 +17,7 @@ struct LoginView: View {
                 Color("BackgroundPrimary").ignoresSafeArea()
 
                 if let viewModel {
-                    LoginForm(
+                    LoginScreen(
                         viewModel: viewModel,
                         hasPendingRequest: container.registrationStore.hasPendingRequest,
                         onRequestAccess: { path.append(.newRegistrationRequest(email: "", comment: "")) },

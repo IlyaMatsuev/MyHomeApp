@@ -11,7 +11,7 @@ struct ServerSetupView: View {
             Color("BackgroundPrimary").ignoresSafeArea()
 
             if let viewModel {
-                ServerSetupForm(viewModel: viewModel)
+                ServerSetupScreen(viewModel: viewModel)
             }
         }
         .navigationBarTitleDisplayMode(.inline)
