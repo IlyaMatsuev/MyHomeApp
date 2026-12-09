@@ -59,7 +59,7 @@ final class HubAPIClient: MyHomeAPIClient, Sendable {
             throw HubAPIError.noServerSelected
         }
 
-        let urlRequest = await createRequest(baseURL, request, headers: server.headers)
+        let urlRequest = try await createRequest(baseURL, request, headers: server.headers)
         let redirectGuard = ServerHeaderRedirectGuard(server: server)
 
         let data: Data
@@ -80,10 +80,10 @@ final class HubAPIClient: MyHomeAPIClient, Sendable {
         return try handleResponse(data, httpResponse)
     }
 
-    private func createRequest(_ baseURL: URL, _ request: HubRequest, headers: [ServerHeader]) async -> URLRequest {
+    private func createRequest(_ baseURL: URL, _ request: HubRequest, headers: [ServerHeader]) async throws -> URLRequest {
         Self.logger.debug("Sending a request on \(request.method.rawValue) \"\(request.path)\"")
 
-        let url = buildURL(baseURL: baseURL, request: request)
+        let url = try buildURL(baseURL: baseURL, request: request)
         var urlRequest = URLRequest(url: url)
         urlRequest.httpMethod = request.method.rawValue
 
@@ -104,12 +104,16 @@ final class HubAPIClient: MyHomeAPIClient, Sendable {
         return urlRequest
     }
 
-    private func buildURL(baseURL: URL, request: HubRequest) -> URL {
-        var components = URLComponents(url: baseURL.appending(path: request.path), resolvingAgainstBaseURL: false)!
+    private func buildURL(baseURL: URL, request: HubRequest) throws -> URL {
+        var components = URLComponents(url: baseURL.appending(path: request.path), resolvingAgainstBaseURL: false)
         if !request.query.isEmpty {
-            components.queryItems = request.query.map { URLQueryItem(name: $0.key, value: $0.value) }
+            components?.queryItems = request.query.map { URLQueryItem(name: $0.key, value: $0.value) }
         }
-        return components.url!
+        guard let url = components?.url else {
+            Self.logger.error("Failed to build a URL for \"\(request.path)\"")
+            throw HubAPIError.unexpected
+        }
+        return url
     }
 
     private func handleResponse(_ data: Data, _ response: HTTPURLResponse) throws -> Data {
