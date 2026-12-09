@@ -1,9 +1,12 @@
 import Foundation
 import Observation
+import os
 
 @Observable
 @MainActor
 final class ServerSetupViewModel {
+    private static let logger = Logger(subsystem: "MyHomeApp", category: "ServerSetupViewModel")
+
     private static let duplicateLabelError = "You already have a server with the same label."
     private static let duplicateAddressError = "You already have a server with the same address."
     private static let invalidHostAddressError = "Enter a valid address. Example: 192.168.1.10:8080"
@@ -135,7 +138,8 @@ final class ServerSetupViewModel {
         do {
             try await store.save(servers)
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = ServerConfigError.text(for: error)
+            Self.logger.error("Failed to save servers: \(String(describing: error))")
         }
     }
 

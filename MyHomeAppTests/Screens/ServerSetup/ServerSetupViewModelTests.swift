@@ -466,7 +466,7 @@ struct ServerSetupViewModelTests {
     }
 
     @Test
-    func continueSetupOnFailureSetsErrorMessage() async {
+    func continueSetupOnFailureShowsTheGenericMessageInsteadOfTheUnderlyingError() async {
         struct SaveError: LocalizedError { var errorDescription: String? { "save failed" } }
         service.isReachableResult = true
         viewModel.showAddServerForm()
@@ -476,7 +476,21 @@ struct ServerSetupViewModelTests {
 
         await viewModel.continueSetup()
 
-        #expect(viewModel.errorMessage == "save failed")
+        #expect(viewModel.errorMessage == "Oops... Something went wrong")
         #expect(!viewModel.loading)
+    }
+
+    @Test
+    func continueSetupWhenEncodingFailsShowsTheGenericMessageInsteadOfTheUnderlyingError() async {
+        struct EncodeError: LocalizedError { var errorDescription: String? { "encode failed" } }
+        service.isReachableResult = true
+        viewModel.showAddServerForm()
+        viewModel.draftServer.address = "hub.home"
+        await viewModel.saveDraft()
+        persistence.saveError = ServerConfigError.encoding(EncodeError())
+
+        await viewModel.continueSetup()
+
+        #expect(viewModel.errorMessage == "Oops... Something went wrong")
     }
 }
