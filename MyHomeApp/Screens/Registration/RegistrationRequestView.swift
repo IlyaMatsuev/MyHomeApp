@@ -23,14 +23,9 @@ struct RegistrationRequestView: View {
         }
         .navigationTitle("Request Access")
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear {
-            if viewModel == nil {
-                viewModel = RegistrationRequestViewModel(
-                    registrationStore: container.registrationStore,
-                    email: email,
-                    comment: comment
-                )
-            }
+        .task {
+            guard viewModel == nil else { return }
+            viewModel = container.buildRegistrationRequestViewModel(email: email, comment: comment)
         }
     }
 }
