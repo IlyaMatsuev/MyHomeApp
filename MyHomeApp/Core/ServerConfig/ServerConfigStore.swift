@@ -45,7 +45,7 @@ final class ServerConfigStore: ServerProvider {
                 selectedServer = nil
             }
         } catch {
-            Self.logger.error("Failed to load server configs: \(error.localizedDescription)")
+            Self.logger.error("Failed to load server configs: \(String(describing: error))")
             state = .unconfigured
             selectedServer = nil
         }
