@@ -56,7 +56,7 @@ MyHomeApp/
     │   ├── List/                    #     list, rows, filters
     │   └── Entry/                   #     presented editor: FooSheet (loader), FooScreen, FooViewModel, FooDraft
     ├── Scenarios/                   #   same shape (+ Entry/Actions, Entry/Triggers)
-    ├── Auth/  Registration/  ServerSetup/  Home/  Settings/
+    ├── Auth/  Registration/  ServerSetup/  Settings/
 
 MyHomeAppTests/                      # Swift Testing unit tests
 ├── Mocks/                           # Stub services/persistence + `Foo.fixture()` builders
