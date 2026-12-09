@@ -35,7 +35,6 @@ struct RegistrationStatusView: View {
             if viewModel == nil {
                 viewModel = container.buildRegistrationStatusViewModel()
             }
-            // Refreshes on every appearance, not just the first, so the status is current after popping back to it.
             await viewModel?.refresh()
         }
     }
