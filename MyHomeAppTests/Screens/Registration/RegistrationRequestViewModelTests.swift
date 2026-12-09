@@ -18,6 +18,22 @@ struct RegistrationRequestViewModelTests {
         viewModel = RegistrationRequestViewModel(registrationStore: store)
     }
 
+    // MARK: - init seeds
+
+    @Test
+    func initWithSeedsPrefillsSubmittableFormWithoutError() {
+        let seeded = RegistrationRequestViewModel(
+            registrationStore: store,
+            email: "again@home.dev",
+            comment: "Second try"
+        )
+
+        #expect(seeded.email == "again@home.dev")
+        #expect(seeded.comment == "Second try")
+        #expect(seeded.canSubmit)
+        #expect(seeded.errorMessage == nil)
+    }
+
     // MARK: - email validation
 
     @Test
