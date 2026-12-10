@@ -152,6 +152,35 @@ enum MockDeviceConfigs {
         ]
     )
 
+    static let esp32Lock = DeviceConfig(
+        commands: [
+            DeviceConfigItem(
+                label: "Unlock",
+                name: "unlock",
+                type: .boolean,
+                description: "Unlock the door for the specified amount of time defined in the 'Unlock Timeout' control"
+            )
+        ],
+        controls: [
+            onControl,
+            DeviceConfigItem(
+                label: "Unlock Timeout (ms)",
+                name: "unlockTimeout",
+                type: .number,
+                description: "Holds the time (in milliseconds) for the door to remain unlocked, when it's open.",
+                constraints: DeviceConfigItemConstraints(min: 1000, max: 30000, integer: true)
+            )
+        ],
+        measurements: [
+            DeviceConfigItem(
+                label: "Is unlocked?",
+                name: "unlocked",
+                type: .boolean,
+                description: "Signals if the lock is currently unlocked"
+            )
+        ]
+    )
+
     private static let powerMeasurement = DeviceConfigItem(
         label: "Power",
         name: "power",

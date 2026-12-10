@@ -37,6 +37,16 @@ struct DeviceRowLayoutTests {
         #expect(DeviceRowLayout.controlItems(of: device).isEmpty)
     }
 
+    @Test
+    func keepsTheOnSwitchOfALockOutOfTheRow() {
+        let device = Device.fixture(name: "Door", type: .lock, brand: .esp32)
+            .withConfig(MockDeviceConfigs.esp32Lock)
+            .withControls(["on": true, "unlockTimeout": 5000])
+            .build()
+
+        #expect(DeviceRowLayout.controlItems(of: device).isEmpty)
+    }
+
     // MARK: - Promoted commands
 
     @Test
@@ -55,6 +65,41 @@ struct DeviceRowLayoutTests {
             .build()
 
         #expect(DeviceRowLayout.commandItems(of: device).isEmpty)
+    }
+
+    @Test
+    func promotesTheUnlockCommandOfALock() {
+        let device = Device.fixture(name: "Door", type: .lock, brand: .esp32)
+            .withConfig(MockDeviceConfigs.esp32Lock)
+            .build()
+
+        #expect(DeviceRowLayout.commandItems(of: device).map(\.name) == ["unlock"])
+    }
+
+    // MARK: - Switched off
+
+    @Test
+    func treatsAnOnControlSetToFalseAsSwitchedOff() {
+        let device = Device.fixture(name: "Door", type: .lock, brand: .esp32)
+            .withConfig(MockDeviceConfigs.esp32Lock)
+            .withControls(["on": false])
+            .build()
+
+        #expect(DeviceRowLayout.isSwitchedOff(device))
+    }
+
+    @Test
+    func treatsADeviceWithoutAnOnValueAsSwitchedOn() {
+        let unreported = Device.fixture(name: "Door", type: .lock, brand: .esp32)
+            .withConfig(MockDeviceConfigs.esp32Lock)
+            .build()
+        let switchedOn = Device.fixture(name: "Door", type: .lock, brand: .esp32)
+            .withConfig(MockDeviceConfigs.esp32Lock)
+            .withControls(["on": true])
+            .build()
+
+        #expect(!DeviceRowLayout.isSwitchedOff(unreported))
+        #expect(!DeviceRowLayout.isSwitchedOff(switchedOn))
     }
 
     // MARK: - Measurements summary

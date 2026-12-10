@@ -22,6 +22,10 @@ struct DeviceListRow: View {
         DeviceRowLayout.commandItems(of: device).first { $0.type == .string }
     }
 
+    private var triggerItem: DeviceConfigItem? {
+        DeviceRowLayout.commandItems(of: device).first { $0.type == .boolean }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             header
@@ -72,6 +76,10 @@ struct DeviceListRow: View {
                 ProgressView().controlSize(.small)
             }
 
+            if let triggerItem {
+                triggerButton(for: triggerItem)
+            }
+
             if let toggleItem {
                 toggle(for: toggleItem)
             }
@@ -89,6 +97,19 @@ struct DeviceListRow: View {
         .tint(Color("AccentPrimary"))
         .disabled(loading)
         .accessibilityLabel(item.label)
+    }
+
+    private func triggerButton(for item: DeviceConfigItem) -> some View {
+        // shortcut: the icon assumes `unlock` is the only promoted boolean command; pick it per name when another one is promoted.
+        Button(item.label, systemImage: "lock.open.fill") {
+            Task {
+                await viewModel.sendCommand(device.id, name: item.name, value: AnyCodable(true), label: item.label)
+            }
+        }
+        .buttonStyle(.bordered)
+        .controlSize(.small)
+        .tint(Color("AccentPrimary"))
+        .disabled(loading || DeviceRowLayout.isSwitchedOff(device))
     }
 
     @ViewBuilder
