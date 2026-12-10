@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct RegisterForm: View {
+struct RegisterScreen: View {
     @Bindable var viewModel: RegisterViewModel
     var onRegistered: () -> Void
 

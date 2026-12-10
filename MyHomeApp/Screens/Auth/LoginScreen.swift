@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct LoginForm: View {
+struct LoginScreen: View {
     @Bindable var viewModel: LoginViewModel
     var hasPendingRequest: Bool
     var onRequestAccess: () -> Void
