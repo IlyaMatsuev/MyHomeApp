@@ -55,7 +55,6 @@ final class RegisterViewModel {
         defer { loading = false }
         do {
             try await sessionStore.register(email: email, password: password)
-            // The approved request is used up once its account exists.
             registrationStore.clear()
             return true
         } catch {
