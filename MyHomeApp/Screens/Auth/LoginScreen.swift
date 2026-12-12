@@ -47,11 +47,10 @@ struct LoginScreen: View {
     @ViewBuilder
     private var actions: some View {
         VStack(spacing: 12) {
-            Button {
+            Button("Login") {
                 Task { await viewModel.submit() }
-            } label: {
-                loginLabel
             }
+            .buttonStyle(.primary(isLoading: viewModel.loading))
             .disabled(!viewModel.canSubmit)
 
             if hasPendingRequest {
@@ -78,21 +77,5 @@ struct LoginScreen: View {
             .background(Color("AccentPrimary").opacity(0.15))
             .clipShape(RoundedRectangle(cornerRadius: 12))
         }
-    }
-
-    private var loginLabel: some View {
-        ZStack {
-            Text("Login")
-                .opacity(viewModel.loading ? 0 : 1)
-            if viewModel.loading {
-                ProgressView().tint(.white)
-            }
-        }
-        .font(.headline)
-        .foregroundStyle(.white)
-        .frame(maxWidth: .infinity, minHeight: 48)
-        .background(Color("AccentPrimary"))
-        .clipShape(RoundedRectangle(cornerRadius: 12))
-        .opacity(viewModel.canSubmit ? 1 : 0.5)
     }
 }

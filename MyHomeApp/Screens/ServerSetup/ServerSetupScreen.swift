@@ -55,28 +55,15 @@ struct ServerSetupScreen: View {
                         .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
 
-                Button {
+                Button(viewModel.mode.buttonLabel) {
                     Task {
                         await viewModel.continueSetup()
                         if viewModel.mode == .edit && viewModel.errorMessage == nil {
                             dismiss()
                         }
                     }
-                } label: {
-                    ZStack {
-                        Text(viewModel.mode.buttonLabel)
-                            .opacity(viewModel.loading ? 0 : 1)
-                        if viewModel.loading {
-                            ProgressView().tint(.white)
-                        }
-                    }
-                    .font(.headline)
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity, minHeight: 48)
-                    .background(Color("AccentPrimary"))
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                    .opacity(viewModel.canContinue ? 1 : 0.5)
                 }
+                .buttonStyle(.primary(isLoading: viewModel.loading))
                 .disabled(!viewModel.canContinue)
             }
         }

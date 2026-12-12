@@ -151,26 +151,12 @@ struct RegistrationStatusScreen: View {
     }
 
     private var createAccountButton: some View {
-        Button(action: onRegister) {
-            Text("Create an account")
-                .font(.headline)
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity, minHeight: 48)
-                .background(Color("AccentPrimary"))
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-        }
+        Button("Create an account", action: onRegister)
+            .buttonStyle(.primary)
     }
 
-    private func resubmitButton(for request: RegistrationRequest) -> some View {
-        Button {
-            onResubmit(request)
-        } label: {
-            Text("Resubmit")
-                .font(.headline)
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity, minHeight: 48)
-                .background(Color("AccentPrimary"))
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-        }
+    private var resubmitButton(for request: RegistrationRequest) -> some View {
+        Button("Resubmit", action: onResubmit(request))
+            .buttonStyle(.primary)
     }
 }
