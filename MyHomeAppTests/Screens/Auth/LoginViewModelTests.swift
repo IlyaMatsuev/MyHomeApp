@@ -6,12 +6,16 @@ import Testing
 struct LoginViewModelTests {
     private let service: StubAuthService
     private let store: SessionStore
+    private let registrationPersistence: InMemoryRegistrationPersistence
+    private let registrationStore: RegistrationStore
     private let viewModel: LoginViewModel
 
     init() {
         service = StubAuthService()
         store = SessionStore(service: service, tokenPersistence: StubAuthTokenPersistence())
-        viewModel = LoginViewModel(sessionStore: store)
+        registrationPersistence = InMemoryRegistrationPersistence()
+        registrationStore = RegistrationStore(service: StubRegistrationService(), persistence: registrationPersistence)
+        viewModel = LoginViewModel(sessionStore: store, registrationStore: registrationStore)
     }
 
     // MARK: - canSubmit
