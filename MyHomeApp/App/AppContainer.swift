@@ -83,7 +83,7 @@ final class AppContainer {
     }
 
     func buildRegisterViewModel() -> RegisterViewModel {
-        RegisterViewModel(sessionStore: sessionStore, prefilledEmail: registrationStore.pendingRequest?.email ?? "")
+        RegisterViewModel(sessionStore: sessionStore, registrationStore: registrationStore)
     }
 
     func buildRegistrationRequestViewModel(email: String, comment: String) -> RegistrationRequestViewModel {

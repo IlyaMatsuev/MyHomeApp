@@ -6,7 +6,7 @@ struct RegistrationStatusView: View {
 
     let onDismiss: () -> Void
     let onRegister: () -> Void
-    let onResubmit: () -> Void
+    let onResubmit: (RegistrationRequest) -> Void
 
     var body: some View {
         ZStack {
@@ -71,7 +71,7 @@ private func registrationStatusPreview(status: RegistrationRequestStatus) -> som
         .build()
 
     return NavigationStack {
-        RegistrationStatusView(onDismiss: {}, onRegister: {}, onResubmit: {})
+        RegistrationStatusView(onDismiss: {}, onRegister: {}, onResubmit: { _ in })
             .inject(container)
     }
 }

@@ -4,7 +4,7 @@ struct RegistrationStatusScreen: View {
     @Bindable var viewModel: RegistrationStatusViewModel
     let onDismiss: () -> Void
     let onRegister: () -> Void
-    let onResubmit: () -> Void
+    let onResubmit: (RegistrationRequest) -> Void
 
     @State private var isConfirmingCancel = false
 
@@ -121,11 +121,11 @@ struct RegistrationStatusScreen: View {
 
         case .rejected:
             if !request.blocked {
-                resubmitButton
+                resubmitButton(for: request)
             }
 
         case .cancelled:
-            resubmitButton
+            resubmitButton(for: request)
         }
     }
 
@@ -155,8 +155,8 @@ struct RegistrationStatusScreen: View {
             .buttonStyle(.primary)
     }
 
-    private var resubmitButton: some View {
-        Button("Resubmit", action: onResubmit)
+    private var resubmitButton(for request: RegistrationRequest) -> some View {
+        Button("Resubmit", action: onResubmit(request))
             .buttonStyle(.primary)
     }
 }

@@ -3,16 +3,10 @@ import SwiftUI
 struct LoginView: View {
     @Environment(AppContainer.self) private var container
     @State private var viewModel: LoginViewModel?
-    @State private var path: [Route] = []
-
-    private enum Route: Hashable {
-        case newRegistrationRequest(email: String, comment: String)
-        case registrationRequestStatus
-        case register
-    }
+    @State private var router = AuthRouter()
 
     var body: some View {
-        NavigationStack(path: $path) {
+        NavigationStack(path: $router.path) {
             ZStack {
                 Color("BackgroundPrimary").ignoresSafeArea()
 
@@ -20,8 +14,8 @@ struct LoginView: View {
                     LoginScreen(
                         viewModel: viewModel,
                         hasPendingRequest: container.registrationStore.hasPendingRequest,
-                        onRequestAccess: { path.append(.newRegistrationRequest(email: "", comment: "")) },
-                        onOpenRequest: { path.append(.registrationRequestStatus) }
+                        onRequestAccess: router.requestAccess,
+                        onOpenRequest: router.openRequest
                     )
                 }
             }
@@ -32,33 +26,27 @@ struct LoginView: View {
             }
             .toolbarBackground(.hidden, for: .navigationBar)
             .navigationBarTitleDisplayMode(.inline)
-            .navigationDestination(for: Route.self) { route in
+            .navigationDestination(for: AuthRouter.Route.self) { route in
                 switch route {
                 case let .newRegistrationRequest(email, comment):
                     RegistrationRequestView(
                         email: email,
                         comment: comment,
-                        onSubmitted: { path = [.registrationRequestStatus] },
-                        onAlreadyApproved: { path.append(.register) }
+                        onSubmitted: router.showSubmittedRequest,
+                        onAlreadyApproved: router.register
                     )
 
                 case .registrationRequestStatus:
                     RegistrationStatusView(
-                        onDismiss: { path.removeAll() },
-                        onRegister: { path.append(.register) },
-                        onResubmit: {
-                            let email = container.registrationStore.pendingRequest?.email ?? ""
-                            let comment = container.registrationStore.pendingRequest?.requesterComment ?? ""
-                            path.append(.newRegistrationRequest(email: email, comment: comment))
-                        }
+                        onDismiss: router.dismiss,
+                        onRegister: router.register,
+                        onResubmit: router.resubmit(from:)
                     )
 
                 case .register:
-                    RegisterView(onRegistered: {
-                        let email = container.registrationStore.pendingRequest?.email ?? ""
-                        container.registrationStore.clear()
-                        path.removeAll()
+                    RegisterView(onRegistered: { email in
                         viewModel?.email = email
+                        router.finishRegistration()
                     })
                 }
             }

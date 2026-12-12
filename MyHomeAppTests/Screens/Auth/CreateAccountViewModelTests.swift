@@ -6,19 +6,39 @@ import Testing
 struct CreateAccountViewModelTests {
     private let service: StubAuthService
     private let store: SessionStore
+    private let registrationPersistence: InMemoryRegistrationPersistence
+    private let registrationStore: RegistrationStore
     private let viewModel: RegisterViewModel
 
-    init() {
+    init() async {
         service = StubAuthService()
         store = SessionStore(service: service, tokenPersistence: InMemoryAuthTokenPersistence())
-        viewModel = RegisterViewModel(sessionStore: store, prefilledEmail: "new@home.dev")
+        registrationPersistence = InMemoryRegistrationPersistence(
+            initial: .fixture(email: "new@home.dev", status: .approved)
+        )
+        registrationStore = RegistrationStore(service: StubRegistrationService(), persistence: registrationPersistence)
+        await registrationStore.load()
+        viewModel = RegisterViewModel(sessionStore: store, registrationStore: registrationStore)
     }
 
     // MARK: - init / validation
 
     @Test
-    func initPrefillsEmail() {
+    func initPrefillsEmailFromThePendingRequest() {
         #expect(viewModel.email == "new@home.dev")
+    }
+
+    @Test
+    func initLeavesEmailBlankWithoutAPendingRequest() async {
+        let emptyStore = RegistrationStore(
+            service: StubRegistrationService(),
+            persistence: InMemoryRegistrationPersistence()
+        )
+        await emptyStore.load()
+
+        let viewModel = RegisterViewModel(sessionStore: store, registrationStore: emptyStore)
+
+        #expect(viewModel.email.isEmpty)
     }
 
     @Test
@@ -70,6 +90,17 @@ struct CreateAccountViewModelTests {
     }
 
     @Test
+    func registerOnSuccessDropsThePendingRequest() async throws {
+        viewModel.password = "secret"
+        viewModel.confirmPassword = "secret"
+
+        await viewModel.register()
+
+        #expect(registrationStore.state == .absent)
+        #expect(try registrationPersistence.load() == nil)
+    }
+
+    @Test
     func registerOnFailureSetsErrorMessageAndReturnsFalse() async {
         viewModel.password = "secret"
         viewModel.confirmPassword = "secret"
@@ -79,6 +110,17 @@ struct CreateAccountViewModelTests {
 
         #expect(!succeeded)
         #expect(viewModel.errorMessage == "An account for this email already exists")
+    }
+
+    @Test
+    func registerOnFailureKeepsThePendingRequest() async {
+        viewModel.password = "secret"
+        viewModel.confirmPassword = "secret"
+        service.registerResult = .failure(AuthError.emailAlreadyTaken)
+
+        await viewModel.register()
+
+        #expect(registrationStore.hasPendingRequest)
     }
 
     @Test
