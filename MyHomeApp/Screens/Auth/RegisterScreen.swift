@@ -53,27 +53,14 @@ struct RegisterScreen: View {
     }
 
     private var registerButton: some View {
-        Button {
+        Button("Register") {
             Task {
                 if await viewModel.register() {
                     onRegistered()
                 }
             }
-        } label: {
-            ZStack {
-                Text("Register")
-                    .opacity(viewModel.loading ? 0 : 1)
-                if viewModel.loading {
-                    ProgressView().tint(.white)
-                }
-            }
-            .font(.headline)
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity, minHeight: 48)
-            .background(Color("AccentPrimary"))
-            .clipShape(RoundedRectangle(cornerRadius: 12))
-            .opacity(viewModel.canSubmit ? 1 : 0.5)
         }
+        .buttonStyle(.primary(isLoading: viewModel.loading))
         .disabled(!viewModel.canSubmit)
     }
 }
