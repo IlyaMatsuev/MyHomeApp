@@ -2,7 +2,7 @@ import Observation
 
 @Observable
 @MainActor
-final class LoginRouter {
+final class AuthRouter {
     enum Route: Hashable {
         case newRegistrationRequest(email: String, comment: String)
         case registrationRequestStatus

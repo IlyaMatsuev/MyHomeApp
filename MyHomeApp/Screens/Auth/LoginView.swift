@@ -3,7 +3,7 @@ import SwiftUI
 struct LoginView: View {
     @Environment(AppContainer.self) private var container
     @State private var viewModel: LoginViewModel?
-    @State private var router = LoginRouter()
+    @State private var router = AuthRouter()
 
     var body: some View {
         NavigationStack(path: $router.path) {
@@ -25,7 +25,7 @@ struct LoginView: View {
             }
             .toolbarBackground(.hidden, for: .navigationBar)
             .navigationBarTitleDisplayMode(.inline)
-            .navigationDestination(for: LoginRouter.Route.self) { route in
+            .navigationDestination(for: AuthRouter.Route.self) { route in
                 switch route {
                 case let .newRegistrationRequest(email, comment):
                     RegistrationRequestView(

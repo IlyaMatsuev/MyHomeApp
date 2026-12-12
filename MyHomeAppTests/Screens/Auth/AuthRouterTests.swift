@@ -3,8 +3,8 @@ import Testing
 
 /// Push navigation for the signed-out flow: which routes each intent puts on the stack.
 @MainActor
-struct LoginRouterTests {
-    private let router = LoginRouter()
+struct AuthRouterTests {
+    private let router = AuthRouter()
 
     @Test
     func startsOnLogin() {
@@ -43,7 +43,7 @@ struct LoginRouterTests {
 
         router.resubmit(from: request)
 
-        let expected: [LoginRouter.Route] = [
+        let expected: [AuthRouter.Route] = [
             .registrationRequestStatus,
             .newRegistrationRequest(email: "new@home.dev", comment: "Hi"),
         ]
