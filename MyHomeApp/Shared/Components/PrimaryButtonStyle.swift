@@ -5,6 +5,7 @@ import SwiftUI
 struct PrimaryButtonStyle: ButtonStyle {
     var isLoading = false
 
+    // SwiftUI's own key, written by `.disabled(_:)`: `ButtonStyle.Configuration` doesn't carry the enabled state.
     @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
