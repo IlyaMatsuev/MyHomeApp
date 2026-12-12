@@ -204,6 +204,8 @@ of these rules — if you're about to restate one of them elsewhere, link here i
 - **Default actor isolation is `nonisolated`.** Mark `@MainActor` explicitly on Views, ViewModels, and anything that mutates UI state. Plain value types (model enums/structs) need no annotation.
 - No singletons or default *dependencies* in view-model inits — every dependency is injected; `AppContainer` is the only production caller. A default for a plain state seed is fine.
 - Use the asset catalog for colors. Don't hardcode hex.
+- A full-width primary action is `.buttonStyle(.primary)` (`.primary(isLoading:)` when it shows a spinner),
+  dimmed through `.disabled(_:)` — don't hand-build its fill, frame, corners or `.white` text.
 - One primary type per file; file name matches the type.
 - **Comment the why, never the what.** Code says what it does; a comment exists only when a reader can't
   see *why* it was written that way — a hub quirk, a workaround, a non-obvious ordering constraint, a
