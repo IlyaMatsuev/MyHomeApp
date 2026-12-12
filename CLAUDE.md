@@ -106,7 +106,10 @@ MVVM with SwiftUI, one composition root:
   carries ids / modes — never a constructed view model. `FooScreen` binds
   `.sheet(item: $router.destination)` to `FooDestinationView`, which maps the case to a `BarSheet`; the
   sheet builds its own view model from the container and reports back through `onChanged` / `onDeleted`
-  closures.
+  closures. Routers also own push paths as values: a stack-based flow's router holds `var path: [Route]`
+  (`enum Route: Hashable`) with one intent method per transition, the stack binds
+  `NavigationStack(path: $router.path)`, and closures call those intents instead of editing the path —
+  `Screens/Auth/LoginRouter.swift` is the reference.
 - **Error channels.** Initial load failure → `state = .failed(message)`, rendered inline
   (`ContentUnavailableView`) and nowhere else. Refresh or in-place action failure → `toastStore.error(...)`,
   state untouched (and the optimistic write rolled back). Form save inside a sheet → an inline
