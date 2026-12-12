@@ -2,7 +2,7 @@ import SwiftUI
 
 struct RegisterScreen: View {
     @Bindable var viewModel: RegisterViewModel
-    var onRegistered: () -> Void
+    var onRegistered: (String) -> Void
 
     var body: some View {
         VStack(spacing: 24) {
@@ -56,7 +56,7 @@ struct RegisterScreen: View {
         Button {
             Task {
                 if await viewModel.register() {
-                    onRegistered()
+                    onRegistered(viewModel.email)
                 }
             }
         } label: {
