@@ -79,11 +79,11 @@ final class AppContainer {
 
     // MARK: - Screen view models
     func buildLoginViewModel() -> LoginViewModel {
-        LoginViewModel(sessionStore: sessionStore, registrationStore: registrationStore)
+        LoginViewModel(sessionStore: sessionStore)
     }
 
     func buildRegisterViewModel() -> RegisterViewModel {
-        RegisterViewModel(sessionStore: sessionStore, prefilledEmail: registrationStore.pendingRequest?.email ?? "")
+        RegisterViewModel(sessionStore: sessionStore, registrationStore: registrationStore)
     }
 
     func buildRegistrationRequestViewModel(email: String, comment: String) -> RegistrationRequestViewModel {

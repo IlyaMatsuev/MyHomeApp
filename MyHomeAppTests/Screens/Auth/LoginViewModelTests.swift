@@ -6,21 +6,12 @@ import Testing
 struct LoginViewModelTests {
     private let service: StubAuthService
     private let store: SessionStore
-    private let registrationPersistence: InMemoryRegistrationPersistence
-    private let registrationStore: RegistrationStore
     private let viewModel: LoginViewModel
 
     init() {
         service = StubAuthService()
         store = SessionStore(service: service, tokenPersistence: StubAuthTokenPersistence())
-        registrationPersistence = InMemoryRegistrationPersistence()
-        registrationStore = RegistrationStore(service: StubRegistrationService(), persistence: registrationPersistence)
-        viewModel = LoginViewModel(sessionStore: store, registrationStore: registrationStore)
-    }
-
-    private func seedPendingRequest(_ request: RegistrationRequest) async throws {
-        try registrationPersistence.save(request)
-        await registrationStore.load()
+        viewModel = LoginViewModel(sessionStore: store)
     }
 
     // MARK: - canSubmit
@@ -167,46 +158,5 @@ struct LoginViewModelTests {
         await viewModel.submit()
 
         #expect(viewModel.errorMessage == "Too many requests. Try again in a moment")
-    }
-
-    // MARK: - hasPendingRequest
-
-    @Test
-    func hasPendingRequestIsFalseWithoutARequest() async {
-        await registrationStore.load()
-
-        #expect(!viewModel.hasPendingRequest)
-    }
-
-    @Test
-    func hasPendingRequestIsTrueWhenTheStoreHoldsARequest() async throws {
-        try await seedPendingRequest(.fixture(email: "new@home.dev"))
-
-        #expect(viewModel.hasPendingRequest)
-    }
-
-    // MARK: - finishRegistration()
-
-    @Test
-    func finishRegistrationPrefillsTheRequestEmailAndDropsTheRequest() async throws {
-        try await seedPendingRequest(.fixture(email: "new@home.dev", status: .approved))
-        viewModel.email = "typed@home.dev"
-
-        viewModel.finishRegistration()
-
-        #expect(viewModel.email == "new@home.dev")
-        #expect(registrationStore.state == .absent)
-        #expect(try registrationPersistence.load() == nil)
-        #expect(!viewModel.hasPendingRequest)
-    }
-
-    @Test
-    func finishRegistrationWithoutARequestClearsTheEmail() async {
-        await registrationStore.load()
-        viewModel.email = "typed@home.dev"
-
-        viewModel.finishRegistration()
-
-        #expect(viewModel.email.isEmpty)
     }
 }

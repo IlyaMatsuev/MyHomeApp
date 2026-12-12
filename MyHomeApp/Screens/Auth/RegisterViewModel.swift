@@ -5,6 +5,7 @@ import Observation
 @MainActor
 final class RegisterViewModel {
     private let sessionStore: SessionStore
+    private let registrationStore: RegistrationStore
 
     private(set) var loading = false
     private(set) var errorMessage: String?
@@ -39,9 +40,10 @@ final class RegisterViewModel {
         !loading && isEmailValid && !password.isEmpty && passwordsMatch
     }
 
-    init(sessionStore: SessionStore, prefilledEmail: String = "") {
+    init(sessionStore: SessionStore, registrationStore: RegistrationStore) {
         self.sessionStore = sessionStore
-        self.email = prefilledEmail
+        self.registrationStore = registrationStore
+        self.email = registrationStore.pendingRequest?.email ?? ""
     }
 
     @discardableResult
@@ -53,6 +55,8 @@ final class RegisterViewModel {
         defer { loading = false }
         do {
             try await sessionStore.register(email: email, password: password)
+            // The approved request is used up once its account exists.
+            registrationStore.clear()
             return true
         } catch {
             errorMessage = AuthError.text(for: error)

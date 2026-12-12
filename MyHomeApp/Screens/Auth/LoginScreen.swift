@@ -2,6 +2,7 @@ import SwiftUI
 
 struct LoginScreen: View {
     @Bindable var viewModel: LoginViewModel
+    var hasPendingRequest: Bool
     var onRequestAccess: () -> Void
     var onOpenRequest: () -> Void
 
@@ -53,7 +54,7 @@ struct LoginScreen: View {
             }
             .disabled(!viewModel.canSubmit)
 
-            if viewModel.hasPendingRequest {
+            if hasPendingRequest {
                 pendingRequestTile
             }
 

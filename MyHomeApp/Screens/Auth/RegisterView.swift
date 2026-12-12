@@ -4,7 +4,7 @@ struct RegisterView: View {
     @Environment(AppContainer.self) private var container
     @State private var viewModel: RegisterViewModel?
 
-    var onRegistered: () -> Void = {}
+    var onRegistered: (String) -> Void = { _ in }
 
     var body: some View {
         ZStack {
@@ -34,7 +34,7 @@ struct RegisterView: View {
         blocked: false
     )
     return NavigationStack {
-        RegisterView(onRegistered: {})
+        RegisterView(onRegistered: { _ in })
             .inject(AppContainer.preview().withRegistrationRequest(request).build())
     }
 }

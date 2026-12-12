@@ -13,6 +13,7 @@ struct LoginView: View {
                 if let viewModel {
                     LoginScreen(
                         viewModel: viewModel,
+                        hasPendingRequest: container.registrationStore.hasPendingRequest,
                         onRequestAccess: router.requestAccess,
                         onOpenRequest: router.openRequest
                     )
@@ -43,8 +44,8 @@ struct LoginView: View {
                     )
 
                 case .register:
-                    RegisterView(onRegistered: {
-                        viewModel?.finishRegistration()
+                    RegisterView(onRegistered: { email in
+                        viewModel?.email = email
                         router.finishRegistration()
                     })
                 }
