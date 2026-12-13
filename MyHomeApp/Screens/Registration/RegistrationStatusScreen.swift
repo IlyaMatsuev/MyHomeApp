@@ -130,23 +130,10 @@ struct RegistrationStatusScreen: View {
     }
 
     private var cancelButton: some View {
-        Button {
+        Button("Cancel request") {
             isConfirmingCancel = true
-        } label: {
-            ZStack {
-                Text("Cancel request")
-                    .opacity(viewModel.cancelling ? 0 : 1)
-                if viewModel.cancelling {
-                    ProgressView().tint(Color("Danger"))
-                }
-            }
-            .font(.headline)
-            .foregroundStyle(Color("Danger"))
-            .frame(maxWidth: .infinity, minHeight: 48)
-            .background(Color("BackgroundSecondary"))
-            .clipShape(RoundedRectangle(cornerRadius: 12))
-            .opacity(viewModel.cancelling ? 0.5 : 1)
         }
+        .buttonStyle(.secondary(tint: Color("Danger"), isLoading: viewModel.cancelling))
         .disabled(viewModel.cancelling)
     }
 
@@ -155,8 +142,8 @@ struct RegistrationStatusScreen: View {
             .buttonStyle(.primary)
     }
 
-    private var resubmitButton(for request: RegistrationRequest) -> some View {
-        Button("Resubmit", action: onResubmit(request))
+    private func resubmitButton(for request: RegistrationRequest) -> some View {
+        Button("Resubmit") { onResubmit(request) }
             .buttonStyle(.primary)
     }
 }
