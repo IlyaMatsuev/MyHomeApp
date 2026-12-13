@@ -17,16 +17,10 @@ struct SettingsView: View {
     }
 
     private var logoutButton: some View {
-        Button(role: .destructive) {
+        Button("Log out", role: .destructive) {
             sessionStore.logout()
-        } label: {
-            Text("Log out")
-                .font(.headline)
-                .foregroundStyle(Color("Danger"))
-                .frame(maxWidth: .infinity, minHeight: 48)
-                .background(Color("BackgroundSecondary"))
-                .clipShape(RoundedRectangle(cornerRadius: 12))
         }
+        .buttonStyle(.secondary(tint: Color("Danger")))
     }
 }
 
