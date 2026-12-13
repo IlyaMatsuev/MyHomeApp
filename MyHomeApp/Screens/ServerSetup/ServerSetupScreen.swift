@@ -44,16 +44,10 @@ struct ServerSetupScreen: View {
             }
 
             HStack(spacing: 12) {
-                Button {
+                Button("Add server", systemImage: "plus") {
                     viewModel.showAddServerForm()
-                } label: {
-                    Label("Add server", systemImage: "plus")
-                        .font(.headline)
-                        .foregroundStyle(Color("AccentPrimary"))
-                        .frame(maxWidth: .infinity, minHeight: 48)
-                        .background(Color("BackgroundSecondary"))
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
+                .buttonStyle(.secondary(tint: Color("AccentPrimary")))
 
                 Button(viewModel.mode.buttonLabel) {
                     Task {

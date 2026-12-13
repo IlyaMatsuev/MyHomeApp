@@ -23,14 +23,8 @@ struct RegistrationRequestScreen: View {
     }
 
     private var alreadyApprovedButton: some View {
-        Button(action: onAlreadyApproved) {
-            Text("Already approved")
-                .font(.headline)
-                .foregroundStyle(Color("AccentPrimary"))
-                .frame(maxWidth: .infinity, minHeight: 48)
-                .background(Color("BackgroundSecondary"))
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-        }
+        Button("Already approved", action: onAlreadyApproved)
+            .buttonStyle(.secondary(tint: Color("AccentPrimary")))
     }
 
     private var fields: some View {
