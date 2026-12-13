@@ -155,8 +155,8 @@ struct RegistrationStatusScreen: View {
             .buttonStyle(.primary)
     }
 
-    private var resubmitButton(for request: RegistrationRequest) -> some View {
-        Button("Resubmit", action: onResubmit(request))
+    private func resubmitButton(for request: RegistrationRequest) -> some View {
+        Button("Resubmit") { onResubmit(request) }
             .buttonStyle(.primary)
     }
 }
