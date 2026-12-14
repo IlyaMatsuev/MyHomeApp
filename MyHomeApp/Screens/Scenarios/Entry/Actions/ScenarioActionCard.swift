@@ -17,11 +17,11 @@ struct ScenarioActionCard: View {
             controlField
 
             Toggle(action.value ? "Turn on" : "Turn off", isOn: $action.value)
-                .tint(Color("AccentPrimary"))
-                .foregroundStyle(Color("TextPrimary"))
+                .tint(.accentPrimary)
+                .foregroundStyle(.textPrimary)
         }
         .padding(12)
-        .background(Color("BackgroundSecondary"))
+        .background(.backgroundSecondary)
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
@@ -29,7 +29,7 @@ struct ScenarioActionCard: View {
         HStack(spacing: 8) {
             Label("Set a device control", systemImage: "slider.horizontal.3")
                 .font(.subheadline.weight(.medium))
-                .foregroundStyle(Color("TextPrimary"))
+                .foregroundStyle(.textPrimary)
 
             Spacer()
 
@@ -37,7 +37,7 @@ struct ScenarioActionCard: View {
                 viewModel.removeAction(action)
             } label: {
                 Image(systemName: "trash")
-                    .foregroundStyle(Color("Danger"))
+                    .foregroundStyle(.danger)
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Remove action")
@@ -56,7 +56,7 @@ struct ScenarioActionCard: View {
                     Text(key).tag(key)
                 }
             }
-            .tint(Color("AccentPrimary"))
+            .tint(.accentPrimary)
         }
     }
 }

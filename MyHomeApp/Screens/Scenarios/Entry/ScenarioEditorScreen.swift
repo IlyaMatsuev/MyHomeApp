@@ -9,7 +9,7 @@ struct ScenarioEditorScreen: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Color("BackgroundPrimary").ignoresSafeArea()
+                Color.backgroundPrimary.ignoresSafeArea()
                 form
             }
             .navigationTitle(viewModel.mode.title)
@@ -70,8 +70,8 @@ struct ScenarioEditorScreen: View {
             )
             groupField
             Toggle("Active", isOn: $viewModel.draft.active)
-                .tint(Color("AccentPrimary"))
-                .foregroundStyle(Color("TextPrimary"))
+                .tint(.accentPrimary)
+                .foregroundStyle(.textPrimary)
         }
     }
 
@@ -121,8 +121,8 @@ struct ScenarioEditorScreen: View {
                 .font(.caption)
                 .padding(.vertical, 6)
                 .padding(.horizontal, 10)
-                .foregroundStyle(isSelected ? Color("TextPrimary") : Color("TextSecondary"))
-                .background(Capsule().fill(isSelected ? Color("AccentPrimary") : Color("BackgroundSecondary")))
+                .foregroundStyle(isSelected ? .textPrimary : .textSecondary)
+                .background(Capsule().fill(isSelected ? .accentPrimary : .backgroundSecondary))
         }
         .buttonStyle(.plain)
     }
@@ -160,7 +160,7 @@ struct ScenarioEditorScreen: View {
         } label: {
             Label("Add trigger", systemImage: "plus.circle.fill")
                 .font(.subheadline)
-                .foregroundStyle(Color("AccentPrimary"))
+                .foregroundStyle(.accentPrimary)
         }
     }
 
@@ -178,7 +178,7 @@ struct ScenarioEditorScreen: View {
         card {
             Text("These triggers together")
                 .font(.footnote)
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
 
             Picker("Match", selection: $viewModel.draft.logicMode) {
                 ForEach(ScenarioTriggerLogic.Mode.allCases) { mode in
@@ -222,7 +222,7 @@ struct ScenarioEditorScreen: View {
                 } label: {
                     Label("Add action", systemImage: "plus.circle.fill")
                         .font(.subheadline)
-                        .foregroundStyle(Color("AccentPrimary"))
+                        .foregroundStyle(.accentPrimary)
                 }
             }
 
@@ -248,20 +248,20 @@ struct ScenarioEditorScreen: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color("BackgroundSecondary"))
+        .background(.backgroundSecondary)
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
     private func sectionTitle(_ text: String) -> some View {
         Text(text)
             .font(.headline)
-            .foregroundStyle(Color("TextPrimary"))
+            .foregroundStyle(.textPrimary)
     }
 
     private func hint(_ text: String) -> some View {
         Text(text)
             .font(.caption)
-            .foregroundStyle(Color("TextSecondary"))
+            .foregroundStyle(.textSecondary)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 
@@ -270,7 +270,7 @@ struct ScenarioEditorScreen: View {
             Image(systemName: "exclamationmark.triangle.fill")
             Text(message).font(.footnote)
         }
-        .foregroundStyle(Color("Danger"))
+        .foregroundStyle(.danger)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 

@@ -70,7 +70,7 @@ struct DeviceDetailsForm: View {
             if let message = viewModel.detailsErrorMessage {
                 Text(message)
                     .font(.footnote)
-                    .foregroundStyle(Color("Danger"))
+                    .foregroundStyle(.danger)
             }
         }
     }
@@ -83,7 +83,7 @@ struct DeviceDetailsForm: View {
         HStack {
             Text(title)
                 .font(.subheadline)
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
 
             Spacer(minLength: 12)
 
@@ -93,7 +93,7 @@ struct DeviceDetailsForm: View {
                 }
             }
             .labelsHidden()
-            .tint(Color("AccentPrimary"))
+            .tint(.accentPrimary)
         }
     }
 
@@ -101,13 +101,13 @@ struct DeviceDetailsForm: View {
         HStack(alignment: .firstTextBaseline) {
             Text(title)
                 .font(.subheadline)
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
 
             Spacer(minLength: 12)
 
             Text(value)
                 .font(.subheadline.monospaced())
-                .foregroundStyle(Color("TextPrimary"))
+                .foregroundStyle(.textPrimary)
                 .lineLimit(1)
                 .truncationMode(.middle)
         }

@@ -19,6 +19,6 @@ struct DeviceList: View {
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
-        .background(Color("BackgroundPrimary"))
+        .background(.backgroundPrimary)
     }
 }

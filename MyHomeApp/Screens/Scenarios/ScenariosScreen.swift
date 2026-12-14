@@ -12,7 +12,7 @@ struct ScenariosScreen: View {
             }
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
-            .background(Color("BackgroundPrimary").ignoresSafeArea())
+            .background(Color.backgroundPrimary.ignoresSafeArea())
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) { ServerSwitcherMenu() }
             }
@@ -39,7 +39,7 @@ struct ScenariosScreen: View {
         HStack(alignment: .firstTextBaseline) {
             Text("Scenarios")
                 .font(.largeTitle.weight(.bold))
-                .foregroundStyle(Color("TextPrimary"))
+                .foregroundStyle(.textPrimary)
 
             Spacer()
 
@@ -48,7 +48,7 @@ struct ScenariosScreen: View {
             } label: {
                 Image(systemName: "plus")
                     .font(.title3.weight(.semibold))
-                    .foregroundStyle(Color("AccentPrimary"))
+                    .foregroundStyle(.accentPrimary)
             }
             .accessibilityLabel("New scenario")
             .disabled(viewModel.state == .loading)
@@ -102,7 +102,7 @@ struct ScenariosScreen: View {
         } actions: {
             Button("New Scenario") { router.createScenario() }
                 .buttonStyle(.borderedProminent)
-                .tint(Color("AccentPrimary"))
+                .tint(.accentPrimary)
         }
     }
 

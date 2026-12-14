@@ -18,7 +18,7 @@ struct ScenarioEditorSheet: View {
                 ScenarioEditorScreen(viewModel: viewModel)
             } else {
                 ZStack {
-                    Color("BackgroundPrimary").ignoresSafeArea()
+                    Color.backgroundPrimary.ignoresSafeArea()
                     ProgressView()
                 }
             }

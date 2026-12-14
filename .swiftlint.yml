@@ -236,3 +236,10 @@ force_cast: error
 force_try: error
 force_unwrapping:
   severity: warning
+
+custom_rules:
+  color_by_name:
+    name: "Color by Name"
+    regex: '\bColor\("'
+    message: "Use the asset catalog's generated color symbol (`.textPrimary`, `Color.backgroundPrimary`), not `Color(\"Name\")`"
+    severity: error

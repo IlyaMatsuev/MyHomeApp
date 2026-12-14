@@ -27,12 +27,12 @@ struct DeviceCommandsSection: View {
                             .font(.subheadline)
                     }
                     .buttonStyle(.borderedProminent)
-                    .tint(Color("AccentPrimary"))
+                    .tint(.accentPrimary)
                     .disabled(!viewModel.canSend(item) || viewModel.isDeleting)
                 }
 
                 if item.id != viewModel.commandItems.last?.id {
-                    Divider().overlay(Color("BackgroundTertiary"))
+                    Divider().overlay(.backgroundTertiary)
                 }
             }
         }

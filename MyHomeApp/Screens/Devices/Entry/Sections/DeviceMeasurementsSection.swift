@@ -11,12 +11,12 @@ struct DeviceMeasurementsSection: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(item.label)
                             .font(.subheadline)
-                            .foregroundStyle(Color("TextPrimary"))
+                            .foregroundStyle(.textPrimary)
 
                         if let description = item.description, !description.isBlank {
                             Text(description)
                                 .font(.caption2)
-                                .foregroundStyle(Color("TextSecondary"))
+                                .foregroundStyle(.textSecondary)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
@@ -25,7 +25,7 @@ struct DeviceMeasurementsSection: View {
 
                     Text(DeviceConfigValue.text(of: device.measurementValue(of: item), for: item))
                         .font(.subheadline.monospacedDigit())
-                        .foregroundStyle(Color("TextSecondary"))
+                        .foregroundStyle(.textSecondary)
                 }
             }
         }

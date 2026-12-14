@@ -43,7 +43,7 @@ struct DeviceConfigItemEditor: View {
             if let errorMessage {
                 Text(errorMessage)
                     .font(.caption2)
-                    .foregroundStyle(Color("Danger"))
+                    .foregroundStyle(.danger)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -64,7 +64,7 @@ struct DeviceConfigItemEditor: View {
             Toggle(isOn: boolBinding) {
                 label
             }
-            .tint(Color("AccentPrimary"))
+            .tint(.accentPrimary)
 
         case .number:
             if let range = item.constraints?.numericRange {
@@ -83,7 +83,7 @@ struct DeviceConfigItemEditor: View {
                     }
                 }
                 .labelsHidden()
-                .tint(Color("AccentPrimary"))
+                .tint(.accentPrimary)
             }
 
         case .string:
@@ -104,7 +104,7 @@ struct DeviceConfigItemEditor: View {
                 }
                 Text(DeviceConfigValue.text(of: value, for: item))
                     .font(.subheadline.monospacedDigit())
-                    .foregroundStyle(Color("TextSecondary"))
+                    .foregroundStyle(.textSecondary)
             }
 
             Slider(
@@ -116,7 +116,7 @@ struct DeviceConfigItemEditor: View {
                     onCommit()
                 }
             }
-            .tint(Color("AccentPrimary"))
+            .tint(.accentPrimary)
         }
     }
 
@@ -134,10 +134,10 @@ struct DeviceConfigItemEditor: View {
                     .textInputAutocapitalization(item.type == .string ? .sentences : .never)
                     .autocorrectionDisabled()
                     .focused($isTextFocused)
-                    .foregroundStyle(Color("TextPrimary"))
+                    .foregroundStyle(.textPrimary)
                     .padding(.horizontal, 12)
                     .frame(minHeight: 44)
-                    .background(Color("BackgroundTertiary"))
+                    .background(.backgroundTertiary)
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                     .onChange(of: text) { _, newValue in
                         value = parsed(newValue)
@@ -159,7 +159,7 @@ struct DeviceConfigItemEditor: View {
             Spacer(minLength: 12)
             Text(DeviceConfigValue.text(of: value, for: item))
                 .font(.subheadline)
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
                 .lineLimit(2)
         }
     }
@@ -182,14 +182,14 @@ struct DeviceConfigItemEditor: View {
     private var label: some View {
         Text(item.label)
             .font(.subheadline)
-            .foregroundStyle(Color("TextPrimary"))
+            .foregroundStyle(.textPrimary)
     }
 
     private var applyButton: some View {
         Button(action: onCommit) {
             Image(systemName: "checkmark.circle.fill")
                 .font(.title3)
-                .foregroundStyle(Color("AccentPrimary"))
+                .foregroundStyle(.accentPrimary)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Apply \(item.label)")
@@ -206,7 +206,7 @@ struct DeviceConfigItemEditor: View {
     private func caption(_ message: String) -> some View {
         Text(message)
             .font(.caption2)
-            .foregroundStyle(Color("TextSecondary"))
+            .foregroundStyle(.textSecondary)
             .fixedSize(horizontal: false, vertical: true)
     }
 
@@ -240,7 +240,7 @@ struct DeviceConfigItemEditor: View {
     /// stream of requests.
     private var colorBinding: Binding<Color> {
         Binding(
-            get: { Color(hex: text) ?? Color("BackgroundTertiary") },
+            get: { Color(hex: text) ?? .backgroundTertiary },
             set: { picked in
                 guard let hex = picked.hexString else { return }
                 text = hex
