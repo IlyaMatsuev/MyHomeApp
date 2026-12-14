@@ -8,7 +8,7 @@ struct LoginView: View {
     var body: some View {
         NavigationStack(path: $router.path) {
             ZStack {
-                Color("BackgroundPrimary").ignoresSafeArea()
+                Color.backgroundPrimary.ignoresSafeArea()
 
                 if let viewModel {
                     LoginScreen(

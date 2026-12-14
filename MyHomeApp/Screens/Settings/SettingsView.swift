@@ -5,7 +5,7 @@ struct SettingsView: View {
 
     var body: some View {
         ZStack {
-            Color("BackgroundPrimary")
+            Color.backgroundPrimary
                 .ignoresSafeArea()
 
             VStack {
@@ -20,7 +20,7 @@ struct SettingsView: View {
         Button("Log out", role: .destructive) {
             sessionStore.logout()
         }
-        .buttonStyle(.secondary(tint: Color("Danger")))
+        .buttonStyle(.secondary(tint: .danger))
     }
 }
 

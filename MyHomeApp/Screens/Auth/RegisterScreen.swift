@@ -18,10 +18,10 @@ struct RegisterScreen: View {
         VStack(spacing: 8) {
             Text("Create your account")
                 .font(.largeTitle.bold())
-                .foregroundStyle(Color("TextPrimary"))
+                .foregroundStyle(.textPrimary)
             Text("Set a password to finish setting up your account.")
                 .font(.subheadline)
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
                 .multilineTextAlignment(.center)
         }
     }
@@ -35,7 +35,7 @@ struct RegisterScreen: View {
             if viewModel.showPasswordMismatch {
                 Text("Passwords don't match")
                     .font(.caption2)
-                    .foregroundStyle(Color("Danger"))
+                    .foregroundStyle(.danger)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 4)
             }
@@ -47,7 +47,7 @@ struct RegisterScreen: View {
         if let message = viewModel.errorMessage {
             Text(message)
                 .font(.footnote)
-                .foregroundStyle(Color("Danger"))
+                .foregroundStyle(.danger)
                 .multilineTextAlignment(.center)
         }
     }

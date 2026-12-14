@@ -25,7 +25,7 @@ struct RootView: View {
 
     var body: some View {
         ZStack {
-            Color("BackgroundPrimary").ignoresSafeArea()
+            Color.backgroundPrimary.ignoresSafeArea()
 
             currentScreen.id(displayStage)
         }

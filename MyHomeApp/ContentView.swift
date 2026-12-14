@@ -3,7 +3,7 @@ import SwiftUI
 struct ContentView: View {
     var body: some View {
         ZStack {
-            Color("BackgroundPrimary")
+            Color.backgroundPrimary
                 .ignoresSafeArea()
 
             TabView {
@@ -20,7 +20,7 @@ struct ContentView: View {
                         Label("Settings", systemImage: "gearshape.fill")
                     }
             }
-            .tint(Color("AccentPrimary"))
+            .tint(.accentPrimary)
         }
     }
 }

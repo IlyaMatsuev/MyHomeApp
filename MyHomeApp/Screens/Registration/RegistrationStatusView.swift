@@ -10,7 +10,7 @@ struct RegistrationStatusView: View {
 
     var body: some View {
         ZStack {
-            Color("BackgroundPrimary").ignoresSafeArea()
+            Color.backgroundPrimary.ignoresSafeArea()
 
             if let viewModel {
                 RegistrationStatusScreen(

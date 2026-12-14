@@ -8,7 +8,7 @@ struct ServerSetupView: View {
 
     var body: some View {
         ZStack {
-            Color("BackgroundPrimary").ignoresSafeArea()
+            Color.backgroundPrimary.ignoresSafeArea()
 
             if let viewModel {
                 ServerSetupScreen(viewModel: viewModel)

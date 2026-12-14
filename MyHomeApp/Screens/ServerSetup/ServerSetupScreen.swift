@@ -23,10 +23,10 @@ struct ServerSetupScreen: View {
         VStack(spacing: 8) {
             Text("Add your Home")
                 .font(.largeTitle.bold())
-                .foregroundStyle(Color("TextPrimary"))
+                .foregroundStyle(.textPrimary)
             Text("Add the addresses where your My Home Hub can be reached")
                 .font(.subheadline)
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
                 .multilineTextAlignment(.center)
         }
         .padding(.horizontal, 24)
@@ -39,7 +39,7 @@ struct ServerSetupScreen: View {
             if let message = viewModel.errorMessage {
                 Text(message)
                     .font(.footnote)
-                    .foregroundStyle(Color("Danger"))
+                    .foregroundStyle(.danger)
                     .multilineTextAlignment(.center)
             }
 
@@ -47,7 +47,7 @@ struct ServerSetupScreen: View {
                 Button("Add server", systemImage: "plus") {
                     viewModel.showAddServerForm()
                 }
-                .buttonStyle(.secondary(tint: Color("AccentPrimary")))
+                .buttonStyle(.secondary(tint: .accentPrimary))
 
                 Button(viewModel.mode.buttonLabel) {
                     Task {

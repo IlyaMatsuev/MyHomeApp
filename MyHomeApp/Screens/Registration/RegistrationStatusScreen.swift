@@ -54,7 +54,7 @@ struct RegistrationStatusScreen: View {
                 .foregroundStyle(status.color)
             Text(status.label)
                 .font(.title2.bold())
-                .foregroundStyle(Color("TextPrimary"))
+                .foregroundStyle(.textPrimary)
         }
     }
 
@@ -67,24 +67,24 @@ struct RegistrationStatusScreen: View {
 
             Text(request.email)
                 .font(.footnote.monospaced())
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
 
             if let comment = request.requesterComment, !comment.isEmpty {
                 Text(comment)
                     .font(.footnote.italic())
-                    .foregroundStyle(Color("TextSecondary"))
+                    .foregroundStyle(.textSecondary)
                     .multilineTextAlignment(.center)
             }
 
             Text(request.status.explanation)
                 .font(.subheadline)
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
                 .multilineTextAlignment(.center)
 
             if request.blocked {
                 Text("You've been blocked from submitting new requests for this email.")
                     .font(.footnote)
-                    .foregroundStyle(Color("Danger"))
+                    .foregroundStyle(.danger)
                     .multilineTextAlignment(.center)
             }
         }
@@ -95,7 +95,7 @@ struct RegistrationStatusScreen: View {
         if let message = viewModel.errorMessage {
             Text(message)
                 .font(.footnote)
-                .foregroundStyle(Color("Danger"))
+                .foregroundStyle(.danger)
                 .multilineTextAlignment(.center)
         }
     }
@@ -133,7 +133,7 @@ struct RegistrationStatusScreen: View {
         Button("Cancel request") {
             isConfirmingCancel = true
         }
-        .buttonStyle(.secondary(tint: Color("Danger"), isLoading: viewModel.cancelling))
+        .buttonStyle(.secondary(tint: .danger, isLoading: viewModel.cancelling))
         .disabled(viewModel.cancelling)
     }
 

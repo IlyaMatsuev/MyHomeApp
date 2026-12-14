@@ -206,7 +206,8 @@ of these rules — if you're about to restate one of them elsewhere, link here i
 - No `print(...)` in production code — use `os.Logger`.
 - **Default actor isolation is `nonisolated`.** Mark `@MainActor` explicitly on Views, ViewModels, and anything that mutates UI state. Plain value types (model enums/structs) need no annotation.
 - No singletons or default *dependencies* in view-model inits — every dependency is injected; `AppContainer` is the only production caller. A default for a plain state seed is fine.
-- Use the asset catalog for colors. Don't hardcode hex.
+- Use the asset catalog for colors, through its generated symbols (`.foregroundStyle(.textSecondary)`,
+  `Color.backgroundPrimary`) — not `Color("Name")`, whose typo compiles and renders nothing. Don't hardcode hex.
 - A full-width primary action is `.buttonStyle(.primary)` (`.primary(isLoading:)` when it shows a spinner),
   dimmed through `.disabled(_:)` — don't hand-build its fill, frame, corners or `.white` text. A full-width
   card-coloured action (coloured text on `BackgroundSecondary`) is `.buttonStyle(.secondary(tint:))`, with

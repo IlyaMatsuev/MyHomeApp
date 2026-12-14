@@ -13,13 +13,13 @@ struct PrimaryButtonStyle: ButtonStyle {
                 .opacity(isLoading ? 0 : 1)
             if isLoading {
                 ProgressView()
-                    .tint(Color("TextOnAccent"))
+                    .tint(.textOnAccent)
             }
         }
         .font(.headline)
-        .foregroundStyle(Color("TextOnAccent"))
+        .foregroundStyle(.textOnAccent)
         .frame(maxWidth: .infinity, minHeight: 48)
-        .background(Color("AccentPrimary"), in: .rect(cornerRadius: 12))
+        .background(.accentPrimary, in: .rect(cornerRadius: 12))
         .opacity(isEnabled ? 1 : 0.5)
         .opacity(configuration.isPressed ? 0.7 : 1)
         .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
@@ -46,5 +46,5 @@ extension ButtonStyle where Self == PrimaryButtonStyle {
             .disabled(true)
     }
     .padding(24)
-    .background(Color("BackgroundPrimary"))
+    .background(.backgroundPrimary)
 }
