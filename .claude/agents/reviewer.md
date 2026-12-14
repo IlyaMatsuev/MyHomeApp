@@ -254,10 +254,11 @@ import os
 private let log = Logger(subsystem: "com.app.myhome", category: "Devices")
 log.error("Failed: \(error.localizedDescription, privacy: .public)")
 
-// ❌ Wrong: Hardcoded color
-.foregroundColor(Color(red: 0.1, green: 0.5, blue: 0.9))
-// ✅ Correct: Asset catalog
-.foregroundColor(Color("AccentColor"))
+// ❌ Wrong: Hardcoded color, or an asset looked up by a string the compiler can't check
+.foregroundStyle(Color(red: 0.1, green: 0.5, blue: 0.9))
+.foregroundStyle(Color("AccentPrimary"))
+// ✅ Correct: The asset catalog's generated symbol
+.foregroundStyle(.accentPrimary)
 
 // ❌ Wrong: Class for a value type
 class Device {
