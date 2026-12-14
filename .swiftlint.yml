@@ -236,3 +236,13 @@ force_cast: error
 force_try: error
 force_unwrapping:
   severity: warning
+
+# --- Custom rules -------------------------------------------------------------
+
+custom_rules:
+  # A mistyped `Color("Name")` compiles and renders nothing; a mistyped generated symbol fails the build.
+  color_by_name:
+    name: "Color by Name"
+    regex: '\bColor\("'
+    message: "Use the asset catalog's generated color symbol (`.textPrimary`, `Color.backgroundPrimary`), not `Color(\"Name\")`"
+    severity: error
