@@ -19,7 +19,7 @@ struct ScenarioSourceCard: View {
             }
         }
         .padding(12)
-        .background(Color("BackgroundSecondary"))
+        .background(.backgroundSecondary)
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
@@ -27,13 +27,13 @@ struct ScenarioSourceCard: View {
         HStack(spacing: 8) {
             Text("\(number)")
                 .font(.caption.weight(.bold))
-                .foregroundStyle(Color("TextPrimary"))
+                .foregroundStyle(.textPrimary)
                 .frame(width: 22, height: 22)
-                .background(Circle().fill(Color("AccentPrimary")))
+                .background(Circle().fill(.accentPrimary))
 
             Label(source.kind.label, systemImage: source.kind.iconSystemName)
                 .font(.subheadline.weight(.medium))
-                .foregroundStyle(Color("TextPrimary"))
+                .foregroundStyle(.textPrimary)
 
             Spacer()
 
@@ -41,7 +41,7 @@ struct ScenarioSourceCard: View {
                 viewModel.removeSource(source)
             } label: {
                 Image(systemName: "trash")
-                    .foregroundStyle(Color("Danger"))
+                    .foregroundStyle(.danger)
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Remove trigger \(number)")
@@ -56,7 +56,7 @@ struct ScenarioSourceCard: View {
                     Text(adjustment.label).tag(Optional(adjustment))
                 }
             }
-            .tint(Color("AccentPrimary"))
+            .tint(.accentPrimary)
 
             if source.adjustTo == nil {
                 FormTextField(
@@ -68,7 +68,7 @@ struct ScenarioSourceCard: View {
 
                 Text("minute hour day-of-month month day-of-week")
                     .font(.caption2)
-                    .foregroundStyle(Color("TextSecondary"))
+                    .foregroundStyle(.textSecondary)
             }
         }
     }
@@ -117,8 +117,8 @@ struct ScenarioSourceCard: View {
             )
 
             Toggle("Is on", isOn: $source.matchValue)
-                .tint(Color("AccentPrimary"))
-                .foregroundStyle(Color("TextPrimary"))
+                .tint(.accentPrimary)
+                .foregroundStyle(.textPrimary)
         }
     }
 
@@ -143,7 +143,7 @@ struct ScenarioSourceCard: View {
                     Text(key).tag(key)
                 }
             }
-            .tint(Color("AccentPrimary"))
+            .tint(.accentPrimary)
         }
     }
 

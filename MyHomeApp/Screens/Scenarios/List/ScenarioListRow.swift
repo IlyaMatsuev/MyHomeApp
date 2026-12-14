@@ -14,18 +14,18 @@ struct ScenarioListRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(scenario.name)
                     .font(.body)
-                    .foregroundStyle(Color("TextPrimary"))
+                    .foregroundStyle(.textPrimary)
 
                 if let description = scenario.description, !description.isBlank {
                     Text(description)
                         .font(.subheadline)
-                        .foregroundStyle(Color("TextSecondary"))
+                        .foregroundStyle(.textSecondary)
                         .lineLimit(2)
                 }
 
                 Text(summary)
                     .font(.caption)
-                    .foregroundStyle(Color("TextSecondary"))
+                    .foregroundStyle(.textSecondary)
             }
 
             Spacer(minLength: 12)
@@ -42,7 +42,7 @@ struct ScenarioListRow: View {
             } label: {
                 Label("Delete", systemImage: "trash")
             }
-            .tint(Color("Danger"))
+            .tint(.danger)
             .disabled(busy)
         }
     }
@@ -50,9 +50,9 @@ struct ScenarioListRow: View {
     private var icon: some View {
         Image(systemName: "wand.and.stars")
             .font(.title3)
-            .foregroundStyle(scenario.active ? Color("AccentPrimary") : Color("TextSecondary"))
+            .foregroundStyle(scenario.active ? .accentPrimary : .textSecondary)
             .frame(width: 36, height: 36)
-            .background(Color("BackgroundTertiary"))
+            .background(.backgroundTertiary)
             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
     }
 
@@ -68,7 +68,7 @@ struct ScenarioListRow: View {
                 }
             ))
             .labelsHidden()
-            .tint(Color("AccentPrimary"))
+            .tint(.accentPrimary)
             .disabled(busy)
             .accessibilityLabel("Active")
         }

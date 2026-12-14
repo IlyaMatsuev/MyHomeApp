@@ -37,7 +37,7 @@ struct DeviceListRow: View {
             if let summary = DeviceRowLayout.measurementsSummary(of: device) {
                 Text(summary)
                     .font(.caption)
-                    .foregroundStyle(Color("TextSecondary"))
+                    .foregroundStyle(.textSecondary)
                     .lineLimit(2)
             }
         }
@@ -51,19 +51,19 @@ struct DeviceListRow: View {
         HStack(spacing: 12) {
             Text(device.type.emoji)
                 .font(.title3)
-                .foregroundStyle(Color("AccentPrimary"))
+                .foregroundStyle(.accentPrimary)
                 .frame(width: 36, height: 36)
-                .background(Color("BackgroundTertiary"))
+                .background(.backgroundTertiary)
                 .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(device.name)
                     .font(.body)
-                    .foregroundStyle(Color("TextPrimary"))
+                    .foregroundStyle(.textPrimary)
 
                 Text("\(device.type.label) · \(device.brand.label)")
                     .font(.subheadline)
-                    .foregroundStyle(Color("TextSecondary"))
+                    .foregroundStyle(.textSecondary)
             }
 
             Spacer(minLength: 12)
@@ -86,7 +86,7 @@ struct DeviceListRow: View {
             set: { viewModel.setControl(device.id, name: item.name, to: AnyCodable($0)) }
         ))
         .labelsHidden()
-        .tint(Color("AccentPrimary"))
+        .tint(.accentPrimary)
         .disabled(loading)
         .accessibilityLabel(item.label)
     }
@@ -98,7 +98,7 @@ struct DeviceListRow: View {
         HStack(spacing: 12) {
             Image(systemName: "sun.max.fill")
                 .font(.footnote)
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
 
             Slider(
                 value: Binding(
@@ -112,13 +112,13 @@ struct DeviceListRow: View {
                     Task { await viewModel.commitControl(device.id, name: item.name) }
                 }
             }
-            .tint(Color("AccentPrimary"))
+            .tint(.accentPrimary)
             .disabled(loading)
             .accessibilityLabel(item.label)
 
             Text(DeviceConfigValue.text(of: device.controlValue(of: item), for: item))
                 .font(.caption.monospacedDigit())
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
                 .frame(minWidth: 32, alignment: .trailing)
         }
     }
@@ -128,17 +128,17 @@ struct DeviceListRow: View {
             TextField(item.label, text: $commandText)
                 .font(.subheadline)
                 .textInputAutocapitalization(.sentences)
-                .foregroundStyle(Color("TextPrimary"))
+                .foregroundStyle(.textPrimary)
                 .padding(.horizontal, 12)
                 .frame(minHeight: 36)
-                .background(Color("BackgroundTertiary"))
+                .background(.backgroundTertiary)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .onSubmit { send(item) }
 
             Button { send(item) } label: {
                 Image(systemName: "paperplane.fill")
                     .font(.subheadline)
-                    .foregroundStyle(Color("AccentPrimary"))
+                    .foregroundStyle(.accentPrimary)
             }
             .buttonStyle(.plain)
             .disabled(commandText.isBlank || loading)

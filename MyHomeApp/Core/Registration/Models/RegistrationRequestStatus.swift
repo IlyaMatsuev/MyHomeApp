@@ -35,10 +35,10 @@ enum RegistrationRequestStatus: String, Codable, Equatable, Sendable, CaseIterab
 
     var color: Color {
         switch self {
-        case .pending: Color("AccentPrimary")
-        case .approved: Color("Success")
-        case .rejected: Color("Danger")
-        case .cancelled: Color("TextSecondary")
+        case .pending: .accentPrimary
+        case .approved: .success
+        case .rejected: .danger
+        case .cancelled: .textSecondary
         }
     }
 }

@@ -20,7 +20,7 @@ struct DeviceControlsSection: View {
                 }
 
                 if item.id != viewModel.controlItems.last?.id {
-                    Divider().overlay(Color("BackgroundTertiary"))
+                    Divider().overlay(.backgroundTertiary)
                 }
             }
         }

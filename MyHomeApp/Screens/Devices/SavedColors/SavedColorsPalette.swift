@@ -25,12 +25,12 @@ struct SavedColorsPalette: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Saved")
                 .font(.caption2)
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
 
             if store.colors.isEmpty && !canSaveCurrent {
                 Text("Save a color here to reuse it on any device.")
                     .font(.caption2)
-                    .foregroundStyle(Color("TextSecondary"))
+                    .foregroundStyle(.textSecondary)
             } else {
                 LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
                     if let normalizedCurrent, canSaveCurrent {
@@ -54,9 +54,9 @@ struct SavedColorsPalette: View {
         } label: {
             Image(systemName: "plus")
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Color("AccentPrimary"))
+                .foregroundStyle(.accentPrimary)
                 .frame(width: Self.diameter, height: Self.diameter)
-                .background(Color("BackgroundTertiary"), in: Circle())
+                .background(.backgroundTertiary, in: Circle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Save \(hex)")
@@ -69,13 +69,13 @@ struct SavedColorsPalette: View {
             onSelect(color.hex)
         } label: {
             Circle()
-                .fill(Color(hex: color.hex) ?? Color("BackgroundTertiary"))
+                .fill(Color(hex: color.hex) ?? .backgroundTertiary)
                 .frame(width: Self.diameter, height: Self.diameter)
                 .overlay {
                     // `strokeBorder`, not `stroke`: a centred stroke spills half its width past the
                     // frame, and the press platter clips to the frame — flattening the ring's edges.
                     Circle().strokeBorder(
-                        isSelected ? Color("AccentPrimary") : Color("TextSecondary").opacity(0.3),
+                        isSelected ? .accentPrimary : .textSecondary.opacity(0.3),
                         lineWidth: isSelected ? 2.5 : 1
                     )
                 }
@@ -105,6 +105,6 @@ struct SavedColorsPalette: View {
 
     SavedColorsPalette(currentHex: "#B7D4FF", onSelect: { _ in })
         .padding()
-        .background(Color("BackgroundSecondary"))
+        .background(.backgroundSecondary)
         .inject(AppContainer.preview().withSavedColors(colors).build())
 }

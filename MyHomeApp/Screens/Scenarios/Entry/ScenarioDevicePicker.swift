@@ -9,7 +9,7 @@ struct ScenarioDevicePicker: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Device")
                 .font(.footnote)
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
 
             Menu {
                 menuContent
@@ -44,17 +44,17 @@ struct ScenarioDevicePicker: View {
             Text(selectedDeviceName)
                 .lineLimit(1)
                 .truncationMode(.middle)
-                .foregroundStyle(isDeviceSelected ? Color("TextPrimary") : Color("TextSecondary"))
+                .foregroundStyle(isDeviceSelected ? .textPrimary : .textSecondary)
 
             Spacer()
 
             Image(systemName: "chevron.up.chevron.down")
                 .font(.caption2)
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
         }
         .padding(.horizontal, 12)
         .frame(minHeight: 44)
-        .background(Color("BackgroundTertiary"))
+        .background(.backgroundTertiary)
         .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 

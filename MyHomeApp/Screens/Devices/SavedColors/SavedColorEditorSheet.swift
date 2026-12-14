@@ -20,7 +20,7 @@ struct SavedColorEditorSheet: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Color("BackgroundPrimary").ignoresSafeArea()
+                Color.backgroundPrimary.ignoresSafeArea()
 
                 VStack(alignment: .leading, spacing: 16) {
                     HStack(spacing: 16) {
@@ -28,11 +28,11 @@ struct SavedColorEditorSheet: View {
                             .labelsHidden()
 
                         RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .fill(Color(hex: hex) ?? Color("BackgroundTertiary"))
+                            .fill(Color(hex: hex) ?? .backgroundTertiary)
                             .frame(height: 44)
                             .overlay {
                                 RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                    .stroke(Color("TextSecondary").opacity(0.3), lineWidth: 1)
+                                    .stroke(.textSecondary.opacity(0.3), lineWidth: 1)
                             }
                     }
 
@@ -68,7 +68,7 @@ struct SavedColorEditorSheet: View {
 
     private var colorBinding: Binding<Color> {
         Binding(
-            get: { Color(hex: hex) ?? Color("BackgroundTertiary") },
+            get: { Color(hex: hex) ?? .backgroundTertiary },
             set: { newColor in
                 if let picked = newColor.hexString {
                     hex = picked

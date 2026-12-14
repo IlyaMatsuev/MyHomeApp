@@ -7,7 +7,7 @@ struct DeviceDetailScreen: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Color("BackgroundPrimary").ignoresSafeArea()
+                Color.backgroundPrimary.ignoresSafeArea()
                 content
             }
             .navigationTitle(viewModel.device.name)
@@ -86,7 +86,7 @@ struct DeviceDetailScreen: View {
             .frame(maxWidth: .infinity)
         }
         .buttonStyle(.bordered)
-        .tint(Color("Danger"))
+        .tint(.danger)
         .disabled(viewModel.isBusy)
         .padding(.top, 8)
     }

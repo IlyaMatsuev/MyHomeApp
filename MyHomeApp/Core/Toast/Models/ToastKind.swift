@@ -13,8 +13,8 @@ enum ToastKind: Equatable {
 
     var color: Color {
         switch self {
-        case .error: Color("Danger")
-        case .success: Color("Success")
+        case .error: .danger
+        case .success: .success
         }
     }
 }

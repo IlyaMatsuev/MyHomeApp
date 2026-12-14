@@ -15,7 +15,7 @@ struct DeviceDetailSheet: View {
                 DeviceDetailScreen(viewModel: viewModel)
             } else {
                 ZStack {
-                    Color("BackgroundPrimary").ignoresSafeArea()
+                    Color.backgroundPrimary.ignoresSafeArea()
                     ProgressView()
                 }
             }

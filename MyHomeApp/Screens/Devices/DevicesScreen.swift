@@ -8,7 +8,7 @@ struct DevicesScreen: View {
         NavigationStack {
             content
                 .navigationTitle("Devices")
-                .background(Color("BackgroundPrimary").ignoresSafeArea())
+                .background(Color.backgroundPrimary.ignoresSafeArea())
                 .toolbar {
                     ToolbarItem(placement: .topBarTrailing) { ServerSwitcherMenu() }
                 }

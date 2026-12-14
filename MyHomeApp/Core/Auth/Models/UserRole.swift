@@ -15,9 +15,9 @@ enum UserRole: String, Codable, Sendable {
 
     var color: Color {
         switch self {
-        case .admin: Color("AccentSecondary")
-        case .resident: Color("AccentPrimary")
-        case .guest: Color("Success")
+        case .admin: .accentSecondary
+        case .resident: .accentPrimary
+        case .guest: .success
         }
     }
 }
