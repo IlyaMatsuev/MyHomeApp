@@ -27,7 +27,7 @@ struct EmailField: View {
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .overlay {
             RoundedRectangle(cornerRadius: 12)
-                .stroke(invalidEmail ? Color.danger : .clear, lineWidth: 1.5)
+                .stroke(invalidEmail ? .danger : .clear, lineWidth: 1.5)
         }
         .animation(.spring(duration: 0.25), value: invalidEmail)
     }

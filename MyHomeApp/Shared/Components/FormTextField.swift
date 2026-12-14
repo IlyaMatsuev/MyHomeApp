@@ -32,7 +32,7 @@ struct FormTextField: View {
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .overlay {
                     RoundedRectangle(cornerRadius: 10)
-                        .stroke(error == nil ? .clear : Color.danger, lineWidth: 1.5)
+                        .stroke(error == nil ? .clear : .danger, lineWidth: 1.5)
                 }
 
             if let error {

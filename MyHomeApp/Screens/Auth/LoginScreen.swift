@@ -74,7 +74,7 @@ struct LoginScreen: View {
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.accentPrimary)
             .frame(maxWidth: .infinity, minHeight: 48)
-            .background(Color.accentPrimary.opacity(0.15))
+            .background(.accentPrimary.opacity(0.15))
             .clipShape(RoundedRectangle(cornerRadius: 12))
         }
     }

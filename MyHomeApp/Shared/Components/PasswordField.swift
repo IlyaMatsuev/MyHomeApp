@@ -24,7 +24,7 @@ struct PasswordField: View {
                 isRevealed.toggle()
             } label: {
                 Image(systemName: isRevealed ? "lightbulb.fill" : "lightbulb")
-                    .foregroundStyle(isRevealed ? Color.warning : Color.textSecondary.opacity(0.4))
+                    .foregroundStyle(isRevealed ? .warning : .textSecondary.opacity(0.4))
                     .contentTransition(.symbolEffect(.replace))
             }
             .buttonStyle(.plain)
