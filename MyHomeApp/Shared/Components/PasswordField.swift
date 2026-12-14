@@ -24,14 +24,14 @@ struct PasswordField: View {
                 isRevealed.toggle()
             } label: {
                 Image(systemName: isRevealed ? "lightbulb.fill" : "lightbulb")
-                    .foregroundStyle(isRevealed ? Color("Warning") : Color("TextSecondary").opacity(0.4))
+                    .foregroundStyle(isRevealed ? Color.warning : Color.textSecondary.opacity(0.4))
                     .contentTransition(.symbolEffect(.replace))
             }
             .buttonStyle(.plain)
             .accessibilityLabel(isRevealed ? "Hide password" : "Show password")
         }
         .padding()
-        .background(Color("BackgroundSecondary"))
+        .background(.backgroundSecondary)
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .animation(.easeInOut(duration: 0.2), value: isRevealed)
     }

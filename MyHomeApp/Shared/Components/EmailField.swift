@@ -17,17 +17,17 @@ struct EmailField: View {
             if invalidEmail {
                 Text("Invalid email")
                     .font(.caption2)
-                    .foregroundStyle(Color("Danger"))
+                    .foregroundStyle(.danger)
                     .padding(.horizontal, 14)
                     .padding(.top, 6)
                     .transition(.opacity.combined(with: .offset(y: 6)))
             }
         }
-        .background(Color("BackgroundSecondary"))
+        .background(.backgroundSecondary)
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .overlay {
             RoundedRectangle(cornerRadius: 12)
-                .stroke(invalidEmail ? Color("Danger") : .clear, lineWidth: 1.5)
+                .stroke(invalidEmail ? Color.danger : .clear, lineWidth: 1.5)
         }
         .animation(.spring(duration: 0.25), value: invalidEmail)
     }

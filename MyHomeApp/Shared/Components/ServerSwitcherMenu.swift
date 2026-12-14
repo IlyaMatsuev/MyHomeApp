@@ -46,7 +46,7 @@ struct ServerSwitcherMenu: View {
                 .lineLimit(1)
                 .truncationMode(.middle)
         }
-        .foregroundStyle(Color("AccentPrimary"))
+        .foregroundStyle(.accentPrimary)
     }
 }
 
@@ -54,7 +54,7 @@ struct ServerSwitcherMenu: View {
     let server1 = Server(.http, "hub.local:8080", remote: false, label: "Home")
     let server2 = Server(.https, "hub.remote.com", remote: true, label: "Remote Home")
     return NavigationStack {
-        Color("BackgroundPrimary").ignoresSafeArea()
+        Color.backgroundPrimary.ignoresSafeArea()
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     ServerSwitcherMenu()

@@ -11,12 +11,12 @@ struct CardSection<Content: View>: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.headline)
-                .foregroundStyle(Color("TextPrimary"))
+                .foregroundStyle(.textPrimary)
 
             if let subtitle {
                 Text(subtitle)
                     .font(.caption)
-                    .foregroundStyle(Color("TextSecondary"))
+                    .foregroundStyle(.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -25,7 +25,7 @@ struct CardSection<Content: View>: View {
             }
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color("BackgroundSecondary"))
+            .background(.backgroundSecondary)
             .clipShape(RoundedRectangle(cornerRadius: 12))
         }
     }
@@ -37,5 +37,5 @@ struct CardSection<Content: View>: View {
         Text("Brightness")
     }
     .padding()
-    .background(Color("BackgroundPrimary"))
+    .background(.backgroundPrimary)
 }

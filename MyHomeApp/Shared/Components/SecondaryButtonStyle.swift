@@ -20,7 +20,7 @@ struct SecondaryButtonStyle: ButtonStyle {
         .font(.headline)
         .foregroundStyle(tint)
         .frame(maxWidth: .infinity, minHeight: 48)
-        .background(Color("BackgroundSecondary"), in: .rect(cornerRadius: 12))
+        .background(.backgroundSecondary, in: .rect(cornerRadius: 12))
         .opacity(isEnabled ? 1 : 0.5)
         .opacity(configuration.isPressed ? 0.7 : 1)
         .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
@@ -36,16 +36,16 @@ extension ButtonStyle where Self == SecondaryButtonStyle {
 #Preview {
     VStack(spacing: 12) {
         Button("Enabled") {}
-            .buttonStyle(.secondary(tint: Color("AccentPrimary")))
+            .buttonStyle(.secondary(tint: .accentPrimary))
         Button("Destructive", role: .destructive) {}
-            .buttonStyle(.secondary(tint: Color("Danger")))
+            .buttonStyle(.secondary(tint: .danger))
         Button("Disabled") {}
-            .buttonStyle(.secondary(tint: Color("Danger")))
+            .buttonStyle(.secondary(tint: .danger))
             .disabled(true)
         Button("Loading") {}
-            .buttonStyle(.secondary(tint: Color("Danger"), isLoading: true))
+            .buttonStyle(.secondary(tint: .danger, isLoading: true))
             .disabled(true)
     }
     .padding(24)
-    .background(Color("BackgroundPrimary"))
+    .background(.backgroundPrimary)
 }

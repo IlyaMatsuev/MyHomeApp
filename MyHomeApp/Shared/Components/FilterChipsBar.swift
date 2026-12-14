@@ -39,11 +39,11 @@ struct FilterChipsBar<Value: Hashable>: View {
                 .padding(.vertical, 8)
                 .padding(.horizontal, 14)
                 .foregroundStyle(
-                    isSelected ? Color("TextPrimary") : Color("TextSecondary")
+                    isSelected ? Color.textPrimary : Color.textSecondary
                 )
                 .background(
                     Capsule()
-                        .fill(isSelected ? Color("AccentPrimary") : Color("BackgroundSecondary"))
+                        .fill(isSelected ? Color.accentPrimary : Color.backgroundSecondary)
                 )
         }
         .buttonStyle(.plain)

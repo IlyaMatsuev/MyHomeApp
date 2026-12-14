@@ -15,7 +15,7 @@ struct ServerList: View {
                         ServerListRow(server: server)
                     }
                     .buttonStyle(.plain)
-                    .listRowBackground(Color("BackgroundSecondary"))
+                    .listRowBackground(Color.backgroundSecondary)
                 }
                 .onDelete(perform: viewModel.removeServer)
             }
@@ -28,13 +28,13 @@ struct ServerList: View {
         VStack(spacing: 12) {
             Image(systemName: "server.rack")
                 .font(.system(size: 48))
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
             Text("No servers added yet")
                 .font(.headline)
-                .foregroundStyle(Color("TextPrimary"))
+                .foregroundStyle(.textPrimary)
             Text("Tap the + button to add the first one")
                 .font(.footnote)
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(24)

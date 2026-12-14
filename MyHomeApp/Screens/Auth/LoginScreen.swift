@@ -20,10 +20,10 @@ struct LoginScreen: View {
         VStack(spacing: 8) {
             Text("Some cool image")
                 .font(.largeTitle.bold())
-                .foregroundStyle(Color("TextPrimary"))
+                .foregroundStyle(.textPrimary)
             Text("Sign in to your home")
                 .font(.subheadline)
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
         }
     }
 
@@ -61,7 +61,7 @@ struct LoginScreen: View {
                 onRequestAccess()
             }
             .font(.footnote)
-            .foregroundStyle(Color("AccentPrimary"))
+            .foregroundStyle(.accentPrimary)
         }
     }
 
@@ -72,9 +72,9 @@ struct LoginScreen: View {
                 Image(systemName: "arrow.right")
             }
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(Color("AccentPrimary"))
+            .foregroundStyle(.accentPrimary)
             .frame(maxWidth: .infinity, minHeight: 48)
-            .background(Color("AccentPrimary").opacity(0.15))
+            .background(Color.accentPrimary.opacity(0.15))
             .clipShape(RoundedRectangle(cornerRadius: 12))
         }
     }

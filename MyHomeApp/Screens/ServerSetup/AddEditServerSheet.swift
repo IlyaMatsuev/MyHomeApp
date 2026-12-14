@@ -30,7 +30,7 @@ struct AddEditServerSheet: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Color("BackgroundPrimary").ignoresSafeArea()
+                Color.backgroundPrimary.ignoresSafeArea()
 
                 form
             }
@@ -61,30 +61,30 @@ struct AddEditServerSheet: View {
                 Section {
                     labelField
                 } header: {
-                    Text("Label").foregroundStyle(Color("TextSecondary"))
+                    Text("Label").foregroundStyle(.textSecondary)
                 }
 
                 Section {
                     addressField
                 } header: {
-                    Text("Server address").foregroundStyle(Color("TextSecondary"))
+                    Text("Server address").foregroundStyle(.textSecondary)
                 } footer: {
                     Text("Include the port if your server uses one (e.g. :8080).")
-                        .foregroundStyle(Color("TextSecondary"))
+                        .foregroundStyle(.textSecondary)
                 }
 
                 Section {
                     remoteToggle
                 } footer: {
                     Label(tipText, systemImage: server.remote ? "globe" : "wifi")
-                        .foregroundStyle(Color("TextSecondary"))
+                        .foregroundStyle(.textSecondary)
                 }
 
                 Section {
                     advancedSettings
                 }
             }
-            .listRowBackground(Color("BackgroundSecondary"))
+            .listRowBackground(Color.backgroundSecondary)
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
@@ -127,7 +127,7 @@ struct AddEditServerSheet: View {
                 Image(systemName: "chevron.down")
                     .font(.caption2)
             }
-            .foregroundStyle(Color("TextPrimary"))
+            .foregroundStyle(.textPrimary)
             .padding(.trailing, 14)
             .frame(minHeight: 44)
         }
@@ -137,13 +137,13 @@ struct AddEditServerSheet: View {
         Toggle(isOn: $server.remote) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Remote server")
-                    .foregroundStyle(Color("TextPrimary"))
+                    .foregroundStyle(.textPrimary)
                 Text("Reachable over the internet via a domain name.")
                     .font(.caption)
-                    .foregroundStyle(Color("TextSecondary"))
+                    .foregroundStyle(.textSecondary)
             }
         }
-        .tint(Color("AccentPrimary"))
+        .tint(.accentPrimary)
     }
 
     private var advancedSettings: some View {
@@ -164,7 +164,7 @@ struct AddEditServerSheet: View {
             .onDelete(perform: viewModel.removeHeaders)
 
             Button("Add header", systemImage: "plus", action: viewModel.addHeader)
-                .foregroundStyle(Color("AccentPrimary"))
+                .foregroundStyle(.accentPrimary)
         }
     }
 
@@ -175,11 +175,11 @@ struct AddEditServerSheet: View {
                 Image(systemName: "exclamationmark.triangle.fill")
                 Text(message).font(.footnote)
             }
-            .foregroundStyle(Color("Danger"))
+            .foregroundStyle(.danger)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 24)
             .padding(.vertical, 12)
-            .background(Color("BackgroundPrimary"))
+            .background(.backgroundPrimary)
         }
     }
 

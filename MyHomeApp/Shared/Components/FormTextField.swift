@@ -19,26 +19,26 @@ struct FormTextField: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
                 .font(.footnote)
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
 
             field
                 .font(isMonospaced ? .body.monospaced() : .body)
                 .textInputAutocapitalization(autocapitalization)
                 .autocorrectionDisabled()
-                .foregroundStyle(Color("TextPrimary"))
+                .foregroundStyle(.textPrimary)
                 .padding(.horizontal, 12)
                 .frame(minHeight: 44)
-                .background(Color("BackgroundTertiary"))
+                .background(.backgroundTertiary)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
                 .overlay {
                     RoundedRectangle(cornerRadius: 10)
-                        .stroke(error == nil ? .clear : Color("Danger"), lineWidth: 1.5)
+                        .stroke(error == nil ? .clear : Color.danger, lineWidth: 1.5)
                 }
 
             if let error {
                 Text(error)
                     .font(.caption2)
-                    .foregroundStyle(Color("Danger"))
+                    .foregroundStyle(.danger)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .transition(.opacity.combined(with: .offset(y: -4)))
             }
@@ -92,7 +92,7 @@ struct FormTextField: View {
         } label: {
             Image(systemName: isRevealed ? "eye.slash" : "eye")
                 .font(.subheadline)
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
                 .contentTransition(.symbolEffect(.replace))
         }
         .buttonStyle(.plain)
@@ -115,5 +115,5 @@ struct FormTextField: View {
         )
     }
     .padding()
-    .background(Color("BackgroundSecondary"))
+    .background(.backgroundSecondary)
 }

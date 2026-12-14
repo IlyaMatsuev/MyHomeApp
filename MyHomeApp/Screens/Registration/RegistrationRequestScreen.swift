@@ -24,7 +24,7 @@ struct RegistrationRequestScreen: View {
 
     private var alreadyApprovedButton: some View {
         Button("Already approved", action: onAlreadyApproved)
-            .buttonStyle(.secondary(tint: Color("AccentPrimary")))
+            .buttonStyle(.secondary(tint: .accentPrimary))
     }
 
     private var fields: some View {
@@ -38,7 +38,7 @@ struct RegistrationRequestScreen: View {
         TextField("Comment (optional)", text: $viewModel.comment, axis: .vertical)
             .lineLimit(3...6)
             .padding()
-            .background(Color("BackgroundSecondary"))
+            .background(.backgroundSecondary)
             .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
@@ -46,10 +46,10 @@ struct RegistrationRequestScreen: View {
         VStack(spacing: 8) {
             Text("Join this home")
                 .font(.largeTitle.bold())
-                .foregroundStyle(Color("TextPrimary"))
+                .foregroundStyle(.textPrimary)
             Text("Enter your email and we'll send your request to the Home admin for approval")
                 .font(.subheadline)
-                .foregroundStyle(Color("TextSecondary"))
+                .foregroundStyle(.textSecondary)
                 .multilineTextAlignment(.center)
         }
     }
@@ -59,7 +59,7 @@ struct RegistrationRequestScreen: View {
         if let message = viewModel.errorMessage {
             Text(message)
                 .font(.footnote)
-                .foregroundStyle(Color("Danger"))
+                .foregroundStyle(.danger)
                 .multilineTextAlignment(.center)
         }
     }

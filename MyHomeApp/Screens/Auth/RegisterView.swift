@@ -8,7 +8,7 @@ struct RegisterView: View {
 
     var body: some View {
         ZStack {
-            Color("BackgroundPrimary").ignoresSafeArea()
+            Color.backgroundPrimary.ignoresSafeArea()
 
             if let viewModel {
                 RegisterScreen(viewModel: viewModel, onRegistered: onRegistered)
