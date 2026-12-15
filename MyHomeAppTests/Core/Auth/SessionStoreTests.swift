@@ -171,4 +171,54 @@ struct SessionStoreTests {
         #expect(store.state == .authenticated(AuthSession(token: original)))
         #expect(tokenPersistence.clearCallCount == 0)
     }
+
+    // MARK: - refresh() — concurrent callers
+
+    // Both tasks are main-actor jobs queued before the shared refresh, so the second always joins it.
+    @Test
+    func concurrentRefreshesShareOneServiceCall() async {
+        let original = AuthToken.fixture(accessToken: "old-access", refreshToken: "old-refresh")
+        tokenPersistence.loadResult = .success(original)
+        await store.load()
+        let renewed = AuthToken.fixture(accessToken: "new-access", refreshToken: "new-refresh")
+        service.refreshResult = .success(renewed)
+
+        let first = Task { await store.refreshToken() }
+        let second = Task { await store.refreshToken() }
+        let results = [await first.value, await second.value]
+
+        #expect(results == [true, true])
+        #expect(service.refreshCalls == ["old-refresh"])
+        #expect(tokenPersistence.savedTokens == [renewed])
+        #expect(store.state == .authenticated(AuthSession(token: renewed)))
+    }
+
+    @Test
+    func concurrentRefreshesOnSessionExpiredAllReturnFalseAndClearSessionOnce() async {
+        tokenPersistence.loadResult = .success(.fixture(refreshToken: "expired-refresh"))
+        await store.load()
+        service.refreshResult = .failure(AuthError.sessionExpired)
+
+        let first = Task { await store.refreshToken() }
+        let second = Task { await store.refreshToken() }
+        let results = [await first.value, await second.value]
+
+        #expect(results == [false, false])
+        #expect(service.refreshCalls == ["expired-refresh"])
+        #expect(tokenPersistence.clearCallCount == 1)
+        #expect(store.state == .unauthenticated)
+    }
+
+    @Test
+    func refreshAfterPreviousRefreshFinishedCallsServiceAgain() async {
+        tokenPersistence.loadResult = .success(.fixture(refreshToken: "first-refresh"))
+        await store.load()
+        service.refreshResult = .success(.fixture(refreshToken: "second-refresh"))
+        _ = await store.refreshToken()
+
+        let succeeded = await store.refreshToken()
+
+        #expect(succeeded)
+        #expect(service.refreshCalls == ["first-refresh", "second-refresh"])
+    }
 }
