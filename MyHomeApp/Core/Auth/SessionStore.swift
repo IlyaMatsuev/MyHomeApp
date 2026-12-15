@@ -17,6 +17,7 @@ final class SessionStore: AuthProvider {
 
     private let service: AuthService
     private let tokenPersistence: AuthTokenPersistence
+    @ObservationIgnored private var refreshTokenTask: Task<Bool, Never>?
 
     var session: AuthSession? {
         if case .authenticated(let session) = state {
@@ -67,6 +68,18 @@ final class SessionStore: AuthProvider {
     }
 
     func refreshToken() async -> Bool {
+        if let refreshTokenTask {
+            return await refreshTokenTask.value
+        }
+        let task = Task {
+            defer { refreshTokenTask = nil }
+            return await performRefresh()
+        }
+        refreshTokenTask = task
+        return await task.value
+    }
+
+    private func performRefresh() async -> Bool {
         do {
             guard let token = sessionToken else {
                 throw AuthError.sessionExpired
