@@ -17,8 +17,7 @@ final class SessionStore: AuthProvider {
 
     private let service: AuthService
     private let tokenPersistence: AuthTokenPersistence
-    // Shared by concurrent 401s so a burst of them costs one call against the hub's refresh rate limit.
-    @ObservationIgnored private var refreshTask: Task<Bool, Never>?
+    @ObservationIgnored private var refreshTokenTask: Task<Bool, Never>?
 
     var session: AuthSession? {
         if case .authenticated(let session) = state {
@@ -69,15 +68,15 @@ final class SessionStore: AuthProvider {
     }
 
     func refreshToken() async -> Bool {
-        if let refreshTask {
-            return await refreshTask.value
+        if let refreshTokenTask {
+            return await refreshTokenTask.value
         }
-        // Plain Task, not .immediate: its body must start only after refreshTask is set, or the defer runs first.
+        // Plain Task, not .immediate: its body must start only after refreshTokenTask is set, or the defer runs first.
         let task = Task {
-            defer { refreshTask = nil }
+            defer { refreshTokenTask = nil }
             return await performRefresh()
         }
-        refreshTask = task
+        refreshTokenTask = task
         return await task.value
     }
 
