@@ -71,7 +71,6 @@ final class SessionStore: AuthProvider {
         if let refreshTokenTask {
             return await refreshTokenTask.value
         }
-        // Plain Task, not .immediate: its body must start only after refreshTokenTask is set, or the defer runs first.
         let task = Task {
             defer { refreshTokenTask = nil }
             return await performRefresh()
