@@ -1,3 +1,5 @@
+import AnyCodable
+
 /// Device configs matching the ones the hub ships in `configs/devices/*.yaml`.
 ///
 /// Used by `MockDeviceService` so previews and the mocked app exercise the same dynamic layout the
@@ -151,6 +153,45 @@ enum MockDeviceConfigs {
                 name: "linkquality",
                 type: .number,
                 description: "The quality of this device connection with the hub"
+            )
+        ]
+    )
+
+    static let esp32Lock = DeviceConfig(
+        commands: [
+            DeviceConfigItem(
+                label: "Unlock",
+                name: "unlock",
+                type: .boolean,
+                description: "Unlock the door for the specified amount of time defined in the 'Unlock Timeout' control. "
+                    + "After the timeout, the door locks back.",
+                primary: true
+            )
+        ],
+        controls: [
+            DeviceConfigItem(
+                label: "On",
+                name: "on",
+                type: .boolean,
+                description: "Switch on/off state",
+                defaultValue: AnyCodable(true)
+            ),
+            DeviceConfigItem(
+                label: "Unlock Timeout (ms)",
+                name: "unlockTimeout",
+                type: .number,
+                description: "Holds the time (in milliseconds) for the door to remain unlocked, when it's open.",
+                constraints: DeviceConfigItemConstraints(min: 1000, max: 30000, integer: true),
+                defaultValue: AnyCodable(5000)
+            )
+        ],
+        measurements: [
+            DeviceConfigItem(
+                label: "Is unlocked?",
+                name: "unlocked",
+                type: .boolean,
+                description: "Signals if the lock is currently unlocked",
+                defaultValue: AnyCodable(false)
             )
         ]
     )
