@@ -2,10 +2,6 @@ import Foundation
 import AnyCodable
 
 /// Decides which of a device's config items go on its list row, and as which widget.
-///
-/// The hub marks the items that belong on a device's preview as `primary`; the widget follows from the
-/// item's section and type alone. Every other item, and any primary one the row has no widget for, stays
-/// in the device sheet.
 enum DeviceRowLayout {
     enum Widget: Identifiable, Hashable {
         case slider(DeviceConfigItem)
@@ -28,13 +24,10 @@ enum DeviceRowLayout {
         var id: Bool { value }
     }
 
-    /// The header's toggle: the first primary boolean control. Any others stay in the sheet.
     static func toggleItem(of device: Device) -> DeviceConfigItem? {
         device.controlItems.first { $0.isPrimary && $0.type == .boolean }
     }
 
-    /// The widgets below the header: primary controls, then primary commands, each in config order.
-    /// Only the first primary string command gets a field.
     static func widgets(of device: Device) -> [Widget] {
         let sliders = device.controlItems
             .filter { $0.isPrimary && $0.type == .number }

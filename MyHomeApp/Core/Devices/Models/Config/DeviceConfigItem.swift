@@ -62,7 +62,6 @@ extension DeviceConfigItem {
 
     var isEditable: Bool { type.isEditable }
 
-    /// Whether the hub puts the item on the device's preview. A hub that predates the flag omits it.
     var isPrimary: Bool { primary == true }
 
     /// Label of the option matching `name`, falling back to the raw name for a value the config
