@@ -7,7 +7,8 @@ enum MockDeviceConfigs {
         label: "On",
         name: "on",
         type: .boolean,
-        description: "Switch on/off state"
+        description: "Switch on/off state",
+        primary: true
     )
 
     static let tuyaLED = DeviceConfig(
@@ -103,6 +104,7 @@ enum MockDeviceConfigs {
                 name: "text",
                 type: .string,
                 description: "The text to be repeated by the Google assistant text-to-speech",
+                primary: true,
                 constraints: DeviceConfigItemConstraints(minLength: 1)
             )
         ],
@@ -141,7 +143,8 @@ enum MockDeviceConfigs {
                 label: "Battery level",
                 name: "battery",
                 type: .number,
-                description: "The battery level 0-100"
+                description: "The battery level 0-100",
+                primary: true
             ),
             DeviceConfigItem(
                 label: "Connection quality",
