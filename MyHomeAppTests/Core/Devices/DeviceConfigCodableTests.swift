@@ -18,6 +18,7 @@ struct DeviceConfigCodableTests {
                     "description": "Brightness level 1-100",
                     "path": "20",
                     "required": true,
+                    "primary": true,
                     "default": 50,
                     "constraints": { "min": 1, "max": 100, "integer": true }
                 }
@@ -34,6 +35,8 @@ struct DeviceConfigCodableTests {
         #expect(item.description == "Brightness level 1-100")
         #expect(item.path == "20")
         #expect(item.required == true)
+        #expect(item.primary == true)
+        #expect(item.isPrimary)
         #expect(item.defaultValue == AnyCodable(50))
         #expect(item.constraints?.min == 1)
         #expect(item.constraints?.max == 100)
@@ -92,7 +95,7 @@ struct DeviceConfigCodableTests {
     func decodesExplicitNullFieldsAsAbsent() throws {
         let json = """
         { "controls": [{ "label": "On", "name": "on", "type": "boolean",
-          "description": null, "path": null, "required": null, "constraints": null,
+          "description": null, "path": null, "required": null, "primary": null, "constraints": null,
           "values": null, "default": null }] }
         """
 
@@ -100,9 +103,38 @@ struct DeviceConfigCodableTests {
 
         let item = try #require(config.controlItems.first)
         #expect(item.description == nil)
+        #expect(item.isPrimary == false)
         #expect(item.constraints == nil)
         #expect(item.options.isEmpty)
         #expect(item.defaultValue == nil)
+    }
+
+    // MARK: - Primary flag
+
+    @Test
+    func decodesAnExplicitlyNonPrimaryItem() throws {
+        let json = """
+        { "controls": [{ "label": "On", "name": "on", "type": "boolean", "primary": false }] }
+        """
+
+        let config = try JSONDecoder().decode(DeviceConfig.self, from: Data(json.utf8))
+
+        let item = try #require(config.controlItems.first)
+        #expect(item.primary == false)
+        #expect(item.isPrimary == false)
+    }
+
+    @Test
+    func decodesAnItemWithoutThePrimaryFlagAsNotPrimary() throws {
+        let json = """
+        { "commands": [{ "label": "Unlock", "name": "unlock", "type": "boolean" }] }
+        """
+
+        let config = try JSONDecoder().decode(DeviceConfig.self, from: Data(json.utf8))
+
+        let item = try #require(config.commandItems.first)
+        #expect(item.primary == nil)
+        #expect(item.isPrimary == false)
     }
 
     // MARK: - Unknown vocabulary
