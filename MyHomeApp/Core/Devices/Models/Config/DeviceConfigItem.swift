@@ -64,13 +64,10 @@ extension DeviceConfigItem {
 
     var isPrimary: Bool { primary == true }
 
-    /// Label of the option matching `name`, falling back to the raw name for a value the config
-    /// doesn't list.
     func optionLabel(forName name: String) -> String {
         options.first { $0.name == name }?.label ?? name
     }
 
-    /// A sensible starting value for an editor when the device has no value stored yet.
     var fallbackValue: AnyCodable {
         if let defaultValue { return defaultValue }
 
