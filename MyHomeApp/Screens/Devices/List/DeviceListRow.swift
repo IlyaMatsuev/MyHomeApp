@@ -10,28 +10,21 @@ struct DeviceListRow: View {
 
     private var loading: Bool { viewModel.isLoading(device) }
 
-    private var toggleItem: DeviceConfigItem? {
-        DeviceRowLayout.controlItems(of: device).first { $0.type == .boolean }
-    }
-
-    private var sliderItems: [DeviceConfigItem] {
-        DeviceRowLayout.controlItems(of: device).filter { $0.type == .number }
-    }
-
-    private var commandItem: DeviceConfigItem? {
-        DeviceRowLayout.commandItems(of: device).first { $0.type == .string }
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             header
 
-            ForEach(sliderItems) { item in
-                slider(for: item)
-            }
+            ForEach(DeviceRowLayout.widgets(of: device)) { widget in
+                switch widget {
+                case .slider(let item):
+                    slider(for: item)
 
-            if let commandItem {
-                commandField(for: commandItem)
+                case .commandField(let item):
+                    commandField(for: item)
+
+                case let .commandButtons(item, buttons):
+                    commandButtons(buttons, of: item)
+                }
             }
 
             if let summary = DeviceRowLayout.measurementsSummary(of: device) {
@@ -72,7 +65,7 @@ struct DeviceListRow: View {
                 ProgressView().controlSize(.small)
             }
 
-            if let toggleItem {
+            if let toggleItem = DeviceRowLayout.toggleItem(of: device) {
                 toggle(for: toggleItem)
             }
         }
@@ -96,10 +89,6 @@ struct DeviceListRow: View {
         let range = item.constraints?.numericRange ?? 0...100
 
         HStack(spacing: 12) {
-            Image(systemName: "sun.max.fill")
-                .font(.footnote)
-                .foregroundStyle(.textSecondary)
-
             Slider(
                 value: Binding(
                     get: { clamped(device.controlValue(of: item), to: range) },
@@ -144,6 +133,26 @@ struct DeviceListRow: View {
             .disabled(commandText.isBlank || loading)
             .opacity(commandText.isBlank || loading ? 0.4 : 1)
             .accessibilityLabel("Send \(item.label)")
+        }
+    }
+
+    private func commandButtons(_ buttons: [DeviceRowLayout.CommandButton], of item: DeviceConfigItem) -> some View {
+        HStack(spacing: 8) {
+            ForEach(buttons) { button in
+                Button(button.title) { send(button, of: item) }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                    .tint(.accentPrimary)
+                    .disabled(loading)
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(item.label)
+    }
+
+    private func send(_ button: DeviceRowLayout.CommandButton, of item: DeviceConfigItem) {
+        Task {
+            await viewModel.sendCommand(device.id, name: item.name, value: AnyCodable(button.value), label: button.title)
         }
     }
 

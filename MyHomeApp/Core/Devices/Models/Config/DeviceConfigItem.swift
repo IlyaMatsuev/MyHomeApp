@@ -12,6 +12,7 @@ struct DeviceConfigItem: Codable, Hashable, Identifiable {
     let description: String?
     let path: String?
     let required: Bool?
+    let primary: Bool?
     let constraints: DeviceConfigItemConstraints?
     let values: [DeviceConfigItemOption]?
     let defaultValue: AnyCodable?
@@ -25,6 +26,7 @@ struct DeviceConfigItem: Codable, Hashable, Identifiable {
         description: String? = nil,
         path: String? = nil,
         required: Bool? = nil,
+        primary: Bool? = nil,
         constraints: DeviceConfigItemConstraints? = nil,
         values: [DeviceConfigItemOption]? = nil,
         defaultValue: AnyCodable? = nil
@@ -35,6 +37,7 @@ struct DeviceConfigItem: Codable, Hashable, Identifiable {
         self.description = description
         self.path = path
         self.required = required
+        self.primary = primary
         self.constraints = constraints
         self.values = values
         self.defaultValue = defaultValue
@@ -47,6 +50,7 @@ struct DeviceConfigItem: Codable, Hashable, Identifiable {
         case description
         case path
         case required
+        case primary
         case constraints
         case values
         case defaultValue = "default"
@@ -58,13 +62,12 @@ extension DeviceConfigItem {
 
     var isEditable: Bool { type.isEditable }
 
-    /// Label of the option matching `name`, falling back to the raw name for a value the config
-    /// doesn't list.
+    var isPrimary: Bool { primary == true }
+
     func optionLabel(forName name: String) -> String {
         options.first { $0.name == name }?.label ?? name
     }
 
-    /// A sensible starting value for an editor when the device has no value stored yet.
     var fallbackValue: AnyCodable {
         if let defaultValue { return defaultValue }
 
